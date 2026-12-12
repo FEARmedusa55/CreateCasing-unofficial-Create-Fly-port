@@ -1,0 +1,15 @@
+{
+  "parent": "create:block/encased_cogwheel/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_cogwheel/block_top.obj",
+  "textures": {
+    "3": "create:block/weathered_iron_block",
+    "5": "createcasing:block/gearbox/weathered_iron",
+    "0": "create:block/weathered_iron_block",
+    "particle": "create:block/weathered_iron_block",
+    "2": "createcasing:block/encased_cogwheel/weathered_iron"
+  }
+}

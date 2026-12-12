@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "createcasing:crafting/shafts/crimson"
+        "recipes": "createcasing:crafting/shafts/crimson"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,0 +1,16 @@
+{
+  "parent": "create:block/encased_large_cogwheel/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_large_cogwheel/block_top_bottom.obj",
+  "textures": {
+    "stripped_spruce_log_top": "create:block/shadow_steel_casing",
+    "gearbox": "createcasing:block/gearbox/shadow_steel",
+    "casing": "create:block/shadow_steel_casing",
+    "particle": "create:block/shadow_steel_casing",
+    "side_1": "createcasing:block/encased_cogwheel/shadow_steel_connected/3",
+    "side_2": "createcasing:block/encased_cogwheel/shadow_steel_connected/3"
+  }
+}

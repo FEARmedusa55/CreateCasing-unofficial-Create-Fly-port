@@ -5,9 +5,7 @@
     "A"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:stripped_warped_stem"
-    }
+    "A": "minecraft:stripped_warped_stem"
   },
   "result": {
     "id": "createcasing:warped_shaft",

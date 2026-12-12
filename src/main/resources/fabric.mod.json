@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "createcasing",
+  "version": "${version}",
+  "name": "Create Encased (unofficial Create Fly port)",
+  "description": "Encase your world: Create's casings on more shafts, cogwheels and machines. Unofficial 26.3 Fabric port.",
+  "authors": ["iglee42"],
+  "contact": {"sources": "https://github.com/iglee42/CreateCasing"},
+  "license": "MIT",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fr.iglee42.createcasing.CreateCasing"],
+    "client": ["fr.iglee42.createcasing.client.CreateCasingClient"]
+  },
+  "mixins": ["createcasing.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.3- <26.4-",
+    "fabric-api": "*",
+    "create": ">=6.0.9-3 <6.1.0"
+  }
+}

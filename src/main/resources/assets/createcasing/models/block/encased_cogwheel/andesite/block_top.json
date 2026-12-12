@@ -1,0 +1,15 @@
+{
+  "parent": "create:block/encased_cogwheel/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_cogwheel/block_top.obj",
+  "textures": {
+    "3": "create:block/andesite_casing",
+    "5": "create:block/gearbox",
+    "0": "create:block/andesite_casing",
+    "particle": "create:block/andesite_casing",
+    "2": "create:block/andesite_encased_cogwheel_side"
+  }
+}

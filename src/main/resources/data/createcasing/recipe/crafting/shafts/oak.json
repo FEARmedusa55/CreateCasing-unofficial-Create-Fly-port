@@ -5,9 +5,7 @@
     "A"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:stripped_oak_log"
-    }
+    "A": "minecraft:stripped_oak_log"
   },
   "result": {
     "id": "createcasing:oak_shaft",

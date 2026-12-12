@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:copper_cogwheel"
+    }
+  ],
+  "target": "#create:cogwheels",
+  "ingredient": "#c:plates/copper"
+}

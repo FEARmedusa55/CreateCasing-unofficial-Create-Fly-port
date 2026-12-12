@@ -5,9 +5,7 @@
     "A"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:stripped_crimson_stem"
-    }
+    "A": "minecraft:stripped_crimson_stem"
   },
   "result": {
     "id": "createcasing:crimson_shaft",

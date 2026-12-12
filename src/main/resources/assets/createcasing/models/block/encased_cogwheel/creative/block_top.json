@@ -1,0 +1,15 @@
+{
+  "parent": "create:block/encased_cogwheel/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_cogwheel/block_top.obj",
+  "textures": {
+    "3": "create:block/creative_casing",
+    "5": "createcasing:block/gearbox/creative",
+    "0": "create:block/creative_casing",
+    "particle": "create:block/creative_casing",
+    "2": "createcasing:block/encased_cogwheel/creative"
+  }
+}

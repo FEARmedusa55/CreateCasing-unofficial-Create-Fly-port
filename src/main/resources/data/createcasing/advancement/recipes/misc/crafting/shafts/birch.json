@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "createcasing:crafting/shafts/birch"
+        "recipes": "createcasing:crafting/shafts/birch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

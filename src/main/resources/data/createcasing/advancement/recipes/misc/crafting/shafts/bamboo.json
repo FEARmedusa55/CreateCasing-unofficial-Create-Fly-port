@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "createcasing:crafting/shafts/bamboo"
+        "recipes": "createcasing:crafting/shafts/bamboo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,0 +1,334 @@
+"""Build src/main/resources from the original NeoForge resources kept in reference/.
+
+Usage: python -I tools/make_resources.py <create-fly.jar> <fabric-convention-tags.jar>
+Only blocks and items this port registers are emitted. Needs Pillow. Re-run after changing the lists below,
+which mirror CCBlocks and CCItems.
+"""
+import json, pathlib, shutil, sys, zipfile
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+GEN = ROOT / 'reference' / 'generated' / 'resources'
+MAIN = ROOT / 'reference' / 'resources'
+OUT = ROOT / 'src' / 'main' / 'resources'
+MOD = 'createcasing'
+JAR = zipfile.ZipFile(sys.argv[1])
+
+# ---- what is registered ----
+
+CASINGS = ['andesite', 'brass', 'copper', 'railway', 'shadow_steel', 'refined_radiance', 'creative',
+           'industrial_iron', 'weathered_iron', 'zinc']
+WOODS = ['oak', 'birch', 'acacia', 'jungle', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
+SHAFTS = ['brass', 'copper', 'zinc', 'mldeg', 'glass', 'spruce'] + WOODS
+COGS = ['andesite', 'brass', 'copper', 'zinc'] + WOODS
+CUSTOM_CASINGS = ['creative', 'zinc']
+
+blocks = ['creative_cogwheel'] + [f'{c}_casing' for c in CUSTOM_CASINGS]
+blocks += [f'{m}_shaft' for m in SHAFTS]
+blocks += [f'{m}_{size}' for m in COGS for size in ('cogwheel', 'large_cogwheel')]
+items = list(blocks)
+for c in CASINGS:
+    if c not in ('andesite', 'brass'):
+        blocks += [f'{c}_encased_{part}' for part in ('shaft', 'cogwheel', 'large_cogwheel')]
+    blocks += [f'{c}_encased_{m}_shaft' for m in SHAFTS]
+    blocks += [f'{c}_encased_{m}_{size}' for m in COGS for size in ('cogwheel', 'large_cogwheel')]
+items += ['andesite_sheet', 'zinc_sheet', 'shadow_steel_sheet', 'refined_radiance_sheet', 'industrial_iron_sheet',
+          'weathered_iron_sheet', 'chorium_sheet', 'chorium_ingot', 'processing_chorium']
+
+IDS = {f'{MOD}:{n}' for n in blocks + items}
+
+
+def load(p):
+    return json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+
+
+def save(p, data):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
+def source(rel):
+    """The original file, hand-written resources first."""
+    for root in (MAIN, GEN):
+        if (root / rel).exists():
+            return root / rel
+    return None
+
+
+if OUT.exists():
+    for d in ('assets', 'data'):
+        shutil.rmtree(OUT / d, ignore_errors=True)
+
+# ---- textures and lang ----
+
+A = OUT / 'assets' / MOD
+shutil.copytree(MAIN / 'assets' / MOD / 'textures', A / 'textures')
+shutil.copytree(MAIN / 'assets' / MOD / 'lang', A / 'lang')
+
+
+def split(sheet_path, per_side, tiles):
+    """Create Fly loads one file per connected-texture tile; the original ships one sheet."""
+    with Image.open(sheet_path) as opened:
+        sheet = opened.convert('RGBA')
+    size = sheet.width // per_side
+    out = sheet_path.with_suffix('')
+    out.mkdir(exist_ok=True)
+    for index, cell in enumerate(tiles, start=1):
+        x, y = cell % per_side * size, cell // per_side * size
+        sheet.crop((x, y, x + size, y + size)).save(out / f'{index}.png')
+
+
+OMNI = [1, 2, 3, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 32,
+        33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58]
+shutil.copytree(ROOT / 'reference/rebaked/textures', A / 'textures', dirs_exist_ok=True)
+split(A / 'textures/block/casing/zinc_connected.png', 8, OMNI)
+for p in (A / 'textures/block/encased_cogwheel').glob('*_connected.png'):
+    split(p, 2, [1, 2, 3])
+    p.unlink()
+
+# ---- models ----
+
+# Create Fly's cogwheels and casings are meshes with numbered texture slots; the original used box models with
+# named slots. Each entry: original parent -> (Create Fly model, {original slot: [Create Fly slots]}).
+MESHES = {
+    'create:block/cogwheel': ('cogwheel/block', {'1_2': ['2', '3']}),
+    'create:block/cogwheel_shaftless': ('cogwheel/shaftless', {'1_2': ['0', '1']}),
+    'create:block/large_cogwheel': ('large_cogwheel/block', {'4': ['0']}),
+    'create:block/large_cogwheel_shaftless': ('large_cogwheel/shaftless', {'4': ['0']}),
+}
+for suffix in ('', '_top', '_bottom', '_top_bottom'):
+    MESHES[f'create:block/encased_cogwheel/block{suffix}'] = (f'encased_cogwheel/block{suffix}', {
+        'casing': ['0'], 'side': ['2'], '1': ['3'], '4': ['5']})
+    MESHES[f'create:block/encased_large_cogwheel/block{suffix}'] = (f'encased_large_cogwheel/block{suffix}', {
+        'casing': ['casing'], 'side': ['side_1', 'side_2'], '1': ['stripped_spruce_log_top'], '4': ['gearbox']})
+MESHES['create:block/encased_shaft/block'] = ('encased_shaft/block', {'casing': ['3'], 'opening': ['2']})
+
+
+def fly_model(path):
+    return json.loads(JAR.read(f'assets/create/models/block/{path}.json'))
+
+
+def remesh(model):
+    """The same model expressed against Create Fly's mesh for its parent."""
+    path, slots = MESHES[model['parent']]
+    base = fly_model(path)
+    out = {k: v for k, v in base.items() if k != 'textures'}
+    textures = dict(base.get('textures', {}))
+    for key, value in model.get('textures', {}).items():
+        if key == '1_2':  # the small cogwheel sheet, re-cut by rebake_cogwheels.py
+            material = value.rsplit('/', 1)[1]
+            textures.update({new: f'{value}_{i}' for i, new in enumerate(slots[key], start=1)})
+            continue
+        for new in slots.get(key, [key]):
+            textures[new] = value
+            if new in ('side_1', 'side_2') and '_connected' in value:  # one tile of the sheet the original used
+                textures[new] = value + '/3'
+    out['textures'] = textures
+    return out
+
+
+for root in (GEN, MAIN):
+    base = root / 'assets' / MOD / 'models'
+    for p in base.rglob('*.json'):
+        model = load(p)
+        if model.get('parent') in MESHES:
+            model = remesh(model)
+        if p.parent.name == 'creative_cogwheel' or p.name == 'creative_cogwheel.json':
+            textures = model.get('textures', {})
+            if textures:
+                textures.setdefault('particle', next(v for v in textures.values() if not v.startswith('#')))
+        save(A / 'models' / p.relative_to(base), model)
+
+# ---- blockstates, items ----
+
+missing = []
+for name in blocks:
+    rel = pathlib.Path('assets') / MOD / 'blockstates' / f'{name}.json'
+    p = source(rel)
+    if p is None:
+        missing.append(str(rel))
+        continue
+    save(OUT / rel, load(p))
+for name in items:
+    if not (A / 'models' / 'item' / f'{name}.json').exists():
+        missing.append(f'item model {name}')
+        continue
+    save(A / 'items' / f'{name}.json', {'model': {'type': 'minecraft:model', 'model': f'{MOD}:item/{name}'}})
+for name in blocks:
+    rel = pathlib.Path('data') / MOD / 'loot_table' / 'blocks' / f'{name}.json'
+    p = source(rel)
+    if p is None:
+        missing.append(str(rel))
+        continue
+    table = load(p)
+    for pool in table.get('pools', []):
+        pool.pop('bonus_rolls', None)
+        conditions = pool.pop('conditions', None)
+        if conditions:
+            conditions = [{'type': c.pop('condition'), **c} for c in conditions]
+            pool['condition'] = conditions[0] if len(conditions) == 1 else \
+                {'type': 'minecraft:all_of', 'terms': conditions}
+    save(OUT / rel, table)
+
+# ---- tags ----
+
+known_tags = set()
+for n in [n for jar in sys.argv[1:] for n in zipfile.ZipFile(jar).namelist()]:
+    if n.startswith('data/') and '/tags/item/' in n and n.endswith('.json'):
+        namespace, path = n[len('data/'):].split('/tags/item/')
+        known_tags.add(f'{namespace}:{path[:-5]}')
+
+tags = {}
+for root in (GEN, MAIN):
+    for p in (root / 'data').glob('*/tags/**/*.json'):
+        rel = p.relative_to(root)
+        tags.setdefault(rel, []).extend(load(p)['values'])
+# Some items the original tags do not exist in Create Fly (shadow steel, refined radiance).
+create_items = {f'create:{n[len("assets/create/items/"):-5]}' for n in JAR.namelist()
+                if n.startswith('assets/create/items/') and n.endswith('.json')}
+
+
+def tag_name(rel):
+    return f'{rel.parts[1]}:{"/".join(rel.parts[4:])[:-5]}'
+
+
+def present(ref, kind):
+    if ref.startswith('#'):
+        return kind != 'item' or ref[1:] in known_tags or ref.startswith('#minecraft:')
+    if ref.startswith(MOD + ':'):
+        return ref in IDS
+    if ref.startswith('create:'):
+        return ref in create_items
+    return True
+
+
+pending = dict(tags)
+while pending:  # a tag that refers to another of ours has to wait for it
+    progressed = False
+    for rel, values in list(pending.items()):
+        kind = rel.parts[3]
+        ours = {tag_name(r) for r in pending if r.parts[3] == kind and r != rel}
+        refs = [v['id'] if isinstance(v, dict) else v for v in values]
+        if any(x.startswith('#') and x[1:] in ours for x in refs):
+            continue
+        kept = []
+        for v, ref in zip(values, refs):
+            if present(ref, kind) and v not in kept:
+                kept.append(v)
+        if kept:
+            save(OUT / rel, {'values': kept})
+            if kind == 'item':
+                known_tags.add(tag_name(rel))
+        del pending[rel]
+        progressed = True
+    if not progressed:
+        sys.exit(f'tags refer to each other: {list(pending)}')
+
+# ---- recipes ----
+
+
+def ingredient(i):
+    if isinstance(i, list):
+        return [ingredient(x) for x in i]
+    if isinstance(i, dict):
+        if 'item' in i:
+            return i['item']
+        if 'tag' in i:
+            return '#' + i['tag']
+    return i
+
+
+def recipe(r, step=False):
+    t = r['type']
+    if t == 'create:cutting':
+        r.setdefault('processing_time', 100)
+    if 'key' in r:
+        r['key'] = {k: ingredient(v) for k, v in r['key'].items()}
+    elif t == 'minecraft:crafting_shapeless':
+        r['ingredients'] = [ingredient(i) for i in r['ingredients']]
+    elif t == 'create:filling' and step:
+        fluid = r['ingredients'][1]  # millibuckets to droplets
+        return {'type': t, 'ingredient': '$ingredient',
+                'fluid_ingredient': {'type': 'fluid_stack', 'amount': fluid['amount'] * 81, 'fluid': fluid['fluid']},
+                'result': '$result'}
+    elif t in ('create:pressing', 'create:cutting'):
+        if 'ingredients' in r:
+            r['ingredient'] = ingredient(r.pop('ingredients')[0])
+        if step:
+            r['ingredient'], r['results'] = '$ingredient', ['$result']
+    elif t in ('create:deploying', 'create:item_application'):
+        if 'ingredients' in r:
+            target, held = r.pop('ingredients')
+            r['target'], r['ingredient'] = ingredient(target), ingredient(held)
+        if step:
+            r['target'], r['results'] = '$ingredient', ['$result']
+    elif t == 'create:sequenced_assembly':
+        r['ingredient'] = ingredient(r['ingredient'])
+        r['sequence'] = [recipe(s, step=True) for s in r['sequence']]
+        if 'results' in r:
+            first, *junk = r.pop('results')
+            r['result'] = first
+            if junk:
+                r['junks'] = junk
+    return r
+
+
+def references(node):
+    if isinstance(node, dict):
+        for v in node.values():
+            yield from references(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from references(v)
+    elif isinstance(node, str):
+        yield node
+
+
+def results(r):
+    out = r.get('result', r.get('results', []))
+    out = out if isinstance(out, list) else [out]
+    return [o['id'] if isinstance(o, dict) else o for o in out]
+
+
+emitted, skipped_tags = set(), set()
+for root in (MAIN, GEN):
+    base = root / 'data' / MOD / 'recipe'
+    for p in base.rglob('*.json'):
+        rel = p.relative_to(base)
+        r = load(p)
+        if rel in emitted or not any(x in IDS for x in results(r)):
+            continue
+        r = recipe(r)
+        refs = set(references(r))
+        bad = {x for x in refs if x.startswith(MOD + ':') and x not in IDS and x != r['type']}
+        unknown = {x[1:] for x in refs if x.startswith('#') and x[1:] not in known_tags
+                   and not x.startswith('#minecraft:')}
+        if bad or unknown:
+            skipped_tags |= unknown
+            continue
+        emitted.add(rel)
+        save(OUT / 'data' / MOD / 'recipe' / rel, r)
+
+for root in (MAIN, GEN):
+    base = root / 'data' / MOD / 'advancement' / 'recipes'
+    for p in base.rglob('*.json'):
+        d = load(p)
+        rewards = d.get('rewards', {}).get('recipes', [])
+        if not rewards or not all((OUT / 'data' / MOD / 'recipe' / (x.split(':')[1] + '.json')).exists() for x in rewards):
+            continue
+        tagged = {x[1:] if x.startswith('#') else x for x in references(d['criteria']) if x.startswith('#')}
+        if tagged - known_tags:
+            continue
+        for c in d.get('criteria', {}).values():
+            conditions = c.get('conditions', {})
+            if c.get('trigger') == 'minecraft:recipe_unlocked' and 'recipe' in conditions:
+                conditions['recipes'] = conditions.pop('recipe')
+            for item in conditions.get('items', []):
+                if isinstance(item.get('items'), dict):
+                    item['items'] = ingredient(item['items'])
+        save(OUT / 'data' / MOD / 'advancement' / 'recipes' / p.relative_to(base), d)
+
+shutil.copy(MAIN / 'logo.png', OUT / 'logo.png')
+print('blocks', len(blocks), 'items', len(items), 'recipes', len(emitted))
+print('tags not found, recipes skipped:', sorted(skipped_tags))
+print('missing:', missing[:20], len(missing))

@@ -1,0 +1,16 @@
+{
+  "parent": "create:block/encased_large_cogwheel/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_large_cogwheel/block_top.obj",
+  "textures": {
+    "stripped_spruce_log_top": "createcasing:block/casing/zinc",
+    "gearbox": "createcasing:block/gearbox/zinc",
+    "casing": "createcasing:block/casing/zinc",
+    "particle": "createcasing:block/casing/zinc",
+    "side_1": "createcasing:block/encased_cogwheel/zinc_connected/3",
+    "side_2": "createcasing:block/encased_cogwheel/zinc_connected/3"
+  }
+}

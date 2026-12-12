@@ -1,0 +1,14 @@
+{
+  "parent": "create:block/large_wheels",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/large_cogwheel/block.obj",
+  "textures": {
+    "0": "createcasing:block/large_cogwheel/brass",
+    "1": "create:block/cogwheel_axis",
+    "2": "create:block/axis_top",
+    "particle": "createcasing:block/shaft/brass"
+  }
+}

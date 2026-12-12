@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_cogwheel/block.obj",
+  "textures": {
+    "0": "create:block/refined_radiance_casing",
+    "1": "create:block/encased_border_1",
+    "2": "createcasing:block/encased_cogwheel/refined_radiance",
+    "3": "create:block/refined_radiance_casing",
+    "particle": "create:block/refined_radiance_casing",
+    "5": "createcasing:block/gearbox/refined_radiance"
+  }
+}

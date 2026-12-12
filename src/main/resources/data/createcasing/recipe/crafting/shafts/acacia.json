@@ -5,9 +5,7 @@
     "A"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:stripped_acacia_log"
-    }
+    "A": "minecraft:stripped_acacia_log"
   },
   "result": {
     "id": "createcasing:acacia_shaft",

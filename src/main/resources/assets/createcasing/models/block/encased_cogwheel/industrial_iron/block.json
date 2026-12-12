@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_cogwheel/block.obj",
+  "textures": {
+    "0": "create:block/industrial_iron_block",
+    "1": "create:block/encased_border_1",
+    "2": "createcasing:block/encased_cogwheel/industrial_iron",
+    "3": "create:block/industrial_iron_block",
+    "particle": "create:block/industrial_iron_block",
+    "5": "createcasing:block/gearbox/industrial_iron"
+  }
+}

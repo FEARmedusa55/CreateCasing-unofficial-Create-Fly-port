@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:crimson_large_cogwheel"
+    }
+  ],
+  "target": "#create:large_cogwheels",
+  "ingredient": "minecraft:crimson_planks"
+}

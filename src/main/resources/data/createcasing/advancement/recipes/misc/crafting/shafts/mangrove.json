@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "createcasing:crafting/shafts/mangrove"
+        "recipes": "createcasing:crafting/shafts/mangrove"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

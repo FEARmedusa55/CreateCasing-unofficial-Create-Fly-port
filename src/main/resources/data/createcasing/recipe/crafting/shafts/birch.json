@@ -5,9 +5,7 @@
     "A"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:stripped_birch_log"
-    }
+    "A": "minecraft:stripped_birch_log"
   },
   "result": {
     "id": "createcasing:birch_shaft",

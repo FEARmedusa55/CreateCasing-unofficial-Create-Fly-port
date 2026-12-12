@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:oak_large_cogwheel"
+    }
+  ],
+  "target": "#create:large_cogwheels",
+  "ingredient": "minecraft:oak_planks"
+}

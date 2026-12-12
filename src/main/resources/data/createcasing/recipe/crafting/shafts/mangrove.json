@@ -5,9 +5,7 @@
     "A"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:stripped_mangrove_log"
-    }
+    "A": "minecraft:stripped_mangrove_log"
   },
   "result": {
     "id": "createcasing:mangrove_shaft",

@@ -1,64 +1,38 @@
 {
   "type": "create:sequenced_assembly",
-  "ingredient": {
-    "item": "create:polished_rose_quartz"
-  },
+  "ingredient": "create:polished_rose_quartz",
   "loops": 4,
-  "results": [
-    {
-      "id": "createcasing:chorium_ingot"
-    }
-  ],
   "sequence": [
     {
       "type": "create:filling",
-      "ingredients": [
-        {
-          "item": "createcasing:processing_chorium"
-        },
-        {
-          "type": "neoforge:single",
-          "amount": 500,
-          "fluid": "minecraft:lava"
-        }
-      ],
-      "results": [
-        {
-          "id": "createcasing:processing_chorium"
-        }
-      ]
+      "ingredient": "$ingredient",
+      "fluid_ingredient": {
+        "type": "fluid_stack",
+        "amount": 40500,
+        "fluid": "minecraft:lava"
+      },
+      "result": "$result"
     },
     {
       "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "createcasing:processing_chorium"
-        },
-        {
-          "item": "minecraft:popped_chorus_fruit"
-        }
-      ],
       "results": [
-        {
-          "id": "createcasing:processing_chorium"
-        }
-      ]
+        "$result"
+      ],
+      "target": "$ingredient",
+      "ingredient": "minecraft:popped_chorus_fruit"
     },
     {
       "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "createcasing:processing_chorium"
-        }
-      ],
       "results": [
-        {
-          "id": "createcasing:processing_chorium"
-        }
-      ]
+        "$result"
+      ],
+      "ingredient": "$ingredient"
     }
   ],
   "transitional_item": {
     "id": "createcasing:processing_chorium"
+  },
+  "result": {
+    "id": "createcasing:chorium_ingot"
   }
 }

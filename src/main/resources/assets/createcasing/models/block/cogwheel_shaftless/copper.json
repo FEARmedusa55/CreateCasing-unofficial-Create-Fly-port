@@ -1,0 +1,13 @@
+{
+  "parent": "block/block",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/cogwheel/shaftless.obj",
+  "textures": {
+    "0": "createcasing:block/cogwheel/copper_1",
+    "1": "createcasing:block/cogwheel/copper_2",
+    "particle": "createcasing:block/shaft/copper"
+  }
+}

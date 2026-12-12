@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/large_wheels",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/large_cogwheel/shaftless.obj",
+  "textures": {
+    "0": "createcasing:block/large_cogwheel/oak",
+    "particle": "minecraft:block/stripped_oak_log"
+  }
+}

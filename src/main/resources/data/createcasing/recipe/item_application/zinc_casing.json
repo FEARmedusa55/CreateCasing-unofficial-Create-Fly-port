@@ -1,16 +1,10 @@
 {
   "type": "create:item_application",
-  "ingredients": [
+  "results": [
     {
-      "item": "minecraft:deepslate"
-    },
-    {
-      "tag": "c:ingots/zinc"
+      "id": "createcasing:zinc_casing"
     }
   ],
-  "results":[
-    {
-      "id":"createcasing:zinc_casing"
-    }
-  ]
+  "target": "minecraft:deepslate",
+  "ingredient": "#c:ingots/zinc"
 }

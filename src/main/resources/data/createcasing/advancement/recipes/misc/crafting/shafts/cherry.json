@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "createcasing:crafting/shafts/cherry"
+        "recipes": "createcasing:crafting/shafts/cherry"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
