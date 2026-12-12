@@ -1,15 +1,50 @@
 {
-  "parent": "create:block/large_wheels",
   "loader": "neoforge:obj",
   "flip_v": true,
   "automatic_culling": false,
   "emissive_ambient": false,
   "model": "create:models/block/cogwheel/block.obj",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
   "textures": {
     "0": "create:block/cogwheel_axis",
     "1": "create:block/axis_top",
-    "2": "createcasing:block/cogwheel/zinc_1",
-    "3": "createcasing:block/cogwheel/zinc_2",
-    "particle": "createcasing:block/shaft/zinc"
+    "2": "createcasing:block/rebaked/219e0d5d783d",
+    "3": "createcasing:block/rebaked/b05d83a844b0",
+    "particle": "block/stripped_spruce_log_top"
   }
 }

@@ -1,3 +1,17 @@
+# Create Encased, unofficial 26.3 Fabric port
+
+Ported from [iglee42's Create Encased](https://github.com/iglee42/CreateCasing) 1.10.1 (NeoForge 1.21.1, MIT) to
+Minecraft 26.3 Fabric and Create Fly. **The porting was done by Claude (AI).** Not the author's release.
+
+Ported: zinc and creative casings, shafts and cogwheels in new materials with their encased versions, the creative
+cogwheel, gearboxes, clutches, gearshifts, chain drives, adjustable chain gearshifts and encased fluid pipes.
+
+Not ported yet: depots, presses, mixers, fans, deployers, saws, drills, harvesters, ploughs, rollers, storage
+interfaces, custom fluid blocks, belt casings, chain conveyors, configurable gearboxes, the automatic clutch, the
+recaser, Ponder, and other-mod support (KubeJS, Slice and Dice, REI).
+
+---
+
 
 ![CreateHosting](https://api.iglee.fr/image/encased)
 <h1 align="center"> Create Encased <br>

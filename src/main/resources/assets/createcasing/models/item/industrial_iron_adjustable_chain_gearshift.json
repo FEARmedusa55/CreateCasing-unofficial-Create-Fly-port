@@ -1,3 +1,30 @@
 {
-  "parent": "createcasing:block/adjustable_chain_gearshift/industrial_iron/item"
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/item.obj",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "side": "createcasing:block/adjustable_chain_gearshift/industrial_iron",
+    "gearbox_3": "createcasing:block/gearbox/industrial_iron",
+    "encased_border_1": "createcasing:block/rebaked/fc1bc3bf6f0c",
+    "encased_border_2": "createcasing:block/adjustable_chain_gearshift/industrial_iron",
+    "axis": "create:block/axis",
+    "axis_top": "createcasing:block/gearbox/industrial_iron",
+    "particle": "createcasing:block/adjustable_chain_gearshift/industrial_iron"
+  }
 }

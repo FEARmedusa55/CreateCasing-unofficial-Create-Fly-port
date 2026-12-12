@@ -1,3 +1,50 @@
 {
-  "parent": "createcasing:block/cogwheel/jungle"
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/cogwheel/block.obj",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "0": "create:block/cogwheel_axis",
+    "1": "create:block/axis_top",
+    "2": "createcasing:block/rebaked/f26657067591",
+    "3": "createcasing:block/rebaked/b696f3bae5f4",
+    "particle": "block/stripped_spruce_log_top"
+  }
 }

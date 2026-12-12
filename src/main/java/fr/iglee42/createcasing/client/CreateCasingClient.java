@@ -21,12 +21,19 @@ import com.zurrtum.create.content.kinetics.simpleRelays.encased.EncasedCogwheelB
 import com.zurrtum.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
 import fr.iglee42.createcasing.CCBlockEntities;
 import fr.iglee42.createcasing.CCBlocks;
+import fr.iglee42.createcasing.CCMachines;
 import fr.iglee42.createcasing.Casing;
 import fr.iglee42.createcasing.CreateCasing;
+import com.zurrtum.create.client.infrastructure.model.PipeAttachmentModel;
+import com.zurrtum.create.content.fluids.pipes.EncasedPipeBlock;
+import com.zurrtum.create.content.kinetics.gearbox.GearboxBlock;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
+
+import java.util.function.BiPredicate;
 
 public class CreateCasingClient implements ClientModInitializer {
     @Override
@@ -43,11 +50,27 @@ public class CreateCasingClient implements ClientModInitializer {
         CCBlocks.ENCASED_SHAFTS.forEach((casing, blocks) -> blocks.forEach(block -> shaft(casing, block)));
         CCBlocks.ENCASED_COGWHEELS.forEach((casing, blocks) -> blocks.forEach(block -> cogwheel(casing, block)));
 
+        CCMachines.GEARBOXES.forEach((casing, block) -> connected(casing, block,
+            (s, f) -> f.getAxis() == s.getValue(GearboxBlock.AXIS)));
+        CCMachines.ENCASED_PIPES.forEach((casing, block) -> {
+            connected(casing, block, (s, f) -> !s.getValue(EncasedPipeBlock.FACING_TO_PROPERTY_MAP.get(f)));
+            AllModels.register(block, PipeAttachmentModel::encased);
+        });
+
         AllBlockEntityRenders.visual(CCBlockEntities.CREATIVE_COGWHEEL, KineticBlockEntityRenderer::new,
             (context, be, partialTick) -> new SingleAxisRotatingVisual<>(context, be, partialTick,
                 Models.chunkPartial(CCParts.CREATIVE_COGWHEEL)));
         AllBlockEntityBehaviours.add(CCBlockEntities.CREATIVE_COGWHEEL, CreativeCogwheelClient::tooltip,
             CreativeCogwheelClient::audio, CreativeCogwheelClient::speed);
+    }
+
+    /** Connected textures on the sides of a block that show plain casing. */
+    private static void connected(Casing casing, Block block, BiPredicate<BlockState, Direction> sides) {
+        CTSpriteShiftEntry shift = casingShift(casing);
+        if (shift != null) {
+            AllCasings.make(block, shift, sides);
+            AllModels.register(block, CTModel.of(new EncasedCTBehaviour(shift)));
+        }
     }
 
     private static void casing(Block block, CTSpriteShiftEntry shift) {

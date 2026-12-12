@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
   "loader": "neoforge:obj",
   "flip_v": true,
   "automatic_culling": false,
   "emissive_ambient": false,
   "model": "create:models/block/cogwheel/shaftless.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/cogwheel/crimson_1",
-    "1": "createcasing:block/cogwheel/crimson_2",
-    "particle": "minecraft:block/stripped_crimson_stem"
+    "0": "createcasing:block/rebaked/b8b62df9c73c",
+    "1": "createcasing:block/rebaked/f1997cb9c30a",
+    "particle": "block/stripped_spruce_log_top"
   }
 }

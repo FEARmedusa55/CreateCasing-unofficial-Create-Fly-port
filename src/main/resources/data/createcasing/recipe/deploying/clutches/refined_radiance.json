@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:refined_radiance_clutch"
+    }
+  ],
+  "target": "#create:clutches",
+  "ingredient": "#c:plates/refined_radiance"
+}

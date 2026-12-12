@@ -1,7 +1,30 @@
 {
-  "parent": "createcasing:block/encased_chain_drive/brass/item",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/item.obj",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
   "textures": {
-    "particle": "create:block/brass_casing",
-    "side": "createcasing:block/adjustable_chain_gearshift/brass"
+    "side": "createcasing:block/adjustable_chain_gearshift/brass",
+    "gearbox_3": "create:block/gearbox_3",
+    "encased_border_1": "create:block/encased_border_1",
+    "encased_border_2": "createcasing:block/adjustable_chain_gearshift/brass",
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "particle": "createcasing:block/adjustable_chain_gearshift/brass"
   }
 }

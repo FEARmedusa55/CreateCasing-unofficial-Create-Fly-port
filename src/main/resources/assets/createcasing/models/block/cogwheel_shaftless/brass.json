@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
   "loader": "neoforge:obj",
   "flip_v": true,
   "automatic_culling": false,
   "emissive_ambient": false,
   "model": "create:models/block/cogwheel/shaftless.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/cogwheel/brass_1",
-    "1": "createcasing:block/cogwheel/brass_2",
-    "particle": "createcasing:block/shaft/brass"
+    "0": "createcasing:block/rebaked/029e9cd8bbae",
+    "1": "createcasing:block/rebaked/5613b96c2ad4",
+    "particle": "block/stripped_spruce_log_top"
   }
 }

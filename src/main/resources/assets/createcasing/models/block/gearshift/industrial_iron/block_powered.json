@@ -1,9 +1,15 @@
 {
-  "parent": "create:block/gearshift/block_powered",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearshift/block.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/gearshift_on/industrial_iron",
-    "1": "createcasing:block/gearbox/industrial_iron",
-    "2": "createcasing:block/funnel_frame/industrial_iron",
+    "side": "createcasing:block/gearshift_on/industrial_iron",
+    "gearbox": "createcasing:block/rebaked/6b10f5a1d475",
+    "encased_border_1": "createcasing:block/rebaked/6d46adf4e82e",
+    "encased_border_2": "createcasing:block/rebaked/33062a6ef334",
     "particle": "createcasing:block/gearshift_on/industrial_iron"
   }
 }

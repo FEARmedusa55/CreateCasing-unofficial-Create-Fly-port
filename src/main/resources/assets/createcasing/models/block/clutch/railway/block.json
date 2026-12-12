@@ -1,9 +1,15 @@
 {
-  "parent": "create:block/clutch/block",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearshift/block.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/clutch_off/railway",
-    "1": "createcasing:block/gearbox/railway",
-    "2": "createcasing:block/funnel_frame/railway",
+    "side": "createcasing:block/clutch_off/railway",
+    "gearbox": "createcasing:block/rebaked/f5cd7b2162a3",
+    "encased_border_1": "createcasing:block/rebaked/6ca926f8fbed",
+    "encased_border_2": "createcasing:block/rebaked/e228e3f55e95",
     "particle": "createcasing:block/clutch_off/railway"
   }
 }

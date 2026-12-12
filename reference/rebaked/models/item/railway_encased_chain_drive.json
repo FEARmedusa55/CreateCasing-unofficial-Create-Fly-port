@@ -1,0 +1,30 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/item.obj",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "side": "createcasing:block/encased_chain_drive/railway",
+    "gearbox_3": "createcasing:block/gearbox/railway",
+    "encased_border_1": "createcasing:block/rebaked/6ca926f8fbed",
+    "encased_border_2": "createcasing:block/encased_chain_drive/railway",
+    "axis": "create:block/axis",
+    "axis_top": "createcasing:block/gearbox/railway",
+    "particle": "createcasing:block/encased_chain_drive/railway"
+  }
+}

@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
   "loader": "neoforge:obj",
   "flip_v": true,
   "automatic_culling": false,
   "emissive_ambient": false,
   "model": "create:models/block/cogwheel/shaftless.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/cogwheel/bamboo_1",
-    "1": "createcasing:block/cogwheel/bamboo_2",
-    "particle": "minecraft:block/stripped_bamboo_block"
+    "0": "createcasing:block/rebaked/95bfcb8934ec",
+    "1": "createcasing:block/rebaked/796ee0a0a312",
+    "particle": "block/stripped_spruce_log_top"
   }
 }

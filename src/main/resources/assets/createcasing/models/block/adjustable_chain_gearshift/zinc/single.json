@@ -1,7 +1,19 @@
 {
-  "parent": "createcasing:block/encased_chain_drive/zinc/single",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/single.obj",
+  "parent": "block/block",
   "textures": {
-    "particle": "createcasing:block/casing/zinc",
-    "side": "createcasing:block/adjustable_chain_gearshift/zinc"
+    "side": "createcasing:block/adjustable_chain_gearshift/zinc",
+    "gearbox_3": "createcasing:block/gearbox/zinc",
+    "encased_border_1": "createcasing:block/rebaked/504ca06de15e",
+    "encased_border_2": "createcasing:block/adjustable_chain_gearshift/zinc",
+    "encased_chain_drive_1": "create:block/encased_chain_drive_1",
+    "encased_chain_drive_2": "create:block/encased_chain_drive_2",
+    "encased_chain_drive_3": "create:block/encased_chain_drive_3",
+    "encased_chain_drive_4": "create:block/encased_chain_drive_4",
+    "particle": "createcasing:block/adjustable_chain_gearshift/zinc"
   }
 }

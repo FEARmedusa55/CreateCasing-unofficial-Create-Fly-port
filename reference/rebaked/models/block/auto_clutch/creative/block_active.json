@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearshift/block.obj",
+  "parent": "block/block",
+  "textures": {
+    "side": "createcasing:block/automatic_clutch_on/creative",
+    "gearbox": "createcasing:block/gearbox/creative",
+    "encased_border_1": "createcasing:block/rebaked/b85da29ff7fa",
+    "encased_border_2": "createcasing:block/rebaked/840ec308ee8a",
+    "particle": "createcasing:block/automatic_clutch_on/creative"
+  }
+}

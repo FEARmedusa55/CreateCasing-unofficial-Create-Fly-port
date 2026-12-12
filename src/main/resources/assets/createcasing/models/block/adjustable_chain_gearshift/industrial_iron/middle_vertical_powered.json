@@ -1,7 +1,19 @@
 {
-  "parent": "createcasing:block/encased_chain_drive/industrial_iron/middle_vertical",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/middle_vertical.obj",
+  "parent": "block/block",
   "textures": {
-    "particle": "create:block/industrial_iron_block",
-    "side": "createcasing:block/adjustable_chain_gearshift_powered/industrial_iron"
+    "side": "createcasing:block/adjustable_chain_gearshift_powered/industrial_iron",
+    "gearbox_3": "create:block/gearbox_3",
+    "encased_border_1": "create:block/encased_border_1",
+    "encased_border_2": "createcasing:block/adjustable_chain_gearshift_powered/industrial_iron",
+    "encased_chain_drive_1": "create:block/encased_chain_drive_1",
+    "encased_chain_drive_2": "createcasing:block/encased_chain_drive_middle/industrial_iron",
+    "encased_chain_drive_3": "create:block/encased_chain_drive_3",
+    "encased_chain_drive_4": "createcasing:block/rebaked/17fd10bb1f5f",
+    "particle": "createcasing:block/adjustable_chain_gearshift_powered/industrial_iron"
   }
 }

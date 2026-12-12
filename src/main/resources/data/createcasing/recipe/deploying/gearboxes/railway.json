@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_gearbox"
+    }
+  ],
+  "target": "#create:gearboxes",
+  "ingredient": "#c:plates/obsidian"
+}

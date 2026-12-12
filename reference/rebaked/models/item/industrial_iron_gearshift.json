@@ -1,0 +1,30 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearshift/item.obj",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "side": "createcasing:block/gearshift_off/industrial_iron",
+    "gearbox": "createcasing:block/gearbox/industrial_iron",
+    "encased_border_1": "createcasing:block/rebaked/0bd825efb97b",
+    "encased_border_2": "createcasing:block/rebaked/5706ea25abca",
+    "axis_top": "createcasing:block/gearbox/industrial_iron",
+    "axis": "create:block/axis",
+    "particle": "create:block/axis"
+  }
+}

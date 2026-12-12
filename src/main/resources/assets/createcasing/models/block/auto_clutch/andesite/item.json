@@ -1,9 +1,30 @@
 {
-  "parent": "create:block/clutch/item",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearshift/item.obj",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
   "textures": {
-    "0": "createcasing:block/automatic_clutch_off/andesite",
-    "1": "create:block/gearbox",
-    "4": "create:block/funnel/andesite_funnel_frame",
-    "particle": "createcasing:block/automatic_clutch_off/andesite"
+    "side": "createcasing:block/automatic_clutch_off/andesite",
+    "gearbox": "create:block/gearbox_3",
+    "encased_border_1": "create:block/encased_border_1",
+    "encased_border_2": "createcasing:block/rebaked/eed1c4c07468",
+    "axis_top": "create:block/axis_top",
+    "axis": "create:block/axis",
+    "particle": "create:block/axis"
   }
 }

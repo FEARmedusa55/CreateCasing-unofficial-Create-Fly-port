@@ -35,6 +35,16 @@ for c in CASINGS:
 items += ['andesite_sheet', 'zinc_sheet', 'shadow_steel_sheet', 'refined_radiance_sheet', 'industrial_iron_sheet',
           'weathered_iron_sheet', 'chorium_sheet', 'chorium_ingot', 'processing_chorium']
 
+for c in CASINGS:
+    if c != 'andesite':
+        blocks += [f'{c}_{part}' for part in ('gearbox', 'clutch', 'gearshift', 'encased_chain_drive',
+                                              'adjustable_chain_gearshift')]
+        items += [f'{c}_{part}' for part in ('gearbox', 'clutch', 'gearshift', 'encased_chain_drive',
+                                             'adjustable_chain_gearshift')]
+        items += [f'vertical_{c}_gearbox']
+    if c != 'copper':
+        blocks += [f'{c}_encased_fluid_pipe']
+
 IDS = {f'{MOD}:{n}' for n in blocks + items}
 
 
@@ -91,10 +101,6 @@ for p in (A / 'textures/block/encased_cogwheel').glob('*_connected.png'):
 # Create Fly's cogwheels and casings are meshes with numbered texture slots; the original used box models with
 # named slots. Each entry: original parent -> (Create Fly model, {original slot: [Create Fly slots]}).
 MESHES = {
-    'create:block/cogwheel': ('cogwheel/block', {'1_2': ['2', '3']}),
-    'create:block/cogwheel_shaftless': ('cogwheel/shaftless', {'1_2': ['0', '1']}),
-    'create:block/large_cogwheel': ('large_cogwheel/block', {'4': ['0']}),
-    'create:block/large_cogwheel_shaftless': ('large_cogwheel/shaftless', {'4': ['0']}),
 }
 for suffix in ('', '_top', '_bottom', '_top_bottom'):
     MESHES[f'create:block/encased_cogwheel/block{suffix}'] = (f'encased_cogwheel/block{suffix}', {
@@ -115,10 +121,6 @@ def remesh(model):
     out = {k: v for k, v in base.items() if k != 'textures'}
     textures = dict(base.get('textures', {}))
     for key, value in model.get('textures', {}).items():
-        if key == '1_2':  # the small cogwheel sheet, re-cut by rebake_cogwheels.py
-            material = value.rsplit('/', 1)[1]
-            textures.update({new: f'{value}_{i}' for i, new in enumerate(slots[key], start=1)})
-            continue
         for new in slots.get(key, [key]):
             textures[new] = value
             if new in ('side_1', 'side_2') and '_connected' in value:  # one tile of the sheet the original used
@@ -138,6 +140,8 @@ for root in (GEN, MAIN):
             if textures:
                 textures.setdefault('particle', next(v for v in textures.values() if not v.startswith('#')))
         save(A / 'models' / p.relative_to(base), model)
+# Mesh models with textures re-cut by rebake.py replace the box models.
+shutil.copytree(ROOT / 'reference/rebaked/models', A / 'models', dirs_exist_ok=True)
 
 # ---- blockstates, items ----
 

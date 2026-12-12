@@ -1,7 +1,19 @@
 {
-  "parent": "createcasing:block/encased_chain_drive/shadow_steel/end_horizontal",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/end_horizontal.obj",
+  "parent": "block/block",
   "textures": {
-    "particle": "create:block/shadow_steel_casing",
-    "side": "createcasing:block/adjustable_chain_gearshift_powered/shadow_steel"
+    "side": "createcasing:block/adjustable_chain_gearshift_powered/shadow_steel",
+    "gearbox_3": "create:block/gearbox_3",
+    "encased_border_1": "create:block/encased_border_1",
+    "encased_border_2": "createcasing:block/adjustable_chain_gearshift_powered/shadow_steel",
+    "encased_chain_drive_1": "createcasing:block/encased_chain_drive_end/shadow_steel",
+    "encased_chain_drive_2": "create:block/encased_chain_drive_2",
+    "encased_chain_drive_3": "createcasing:block/rebaked/319ef3571b57",
+    "encased_chain_drive_4": "createcasing:block/rebaked/c8c907c2d50e",
+    "particle": "createcasing:block/adjustable_chain_gearshift_powered/shadow_steel"
   }
 }

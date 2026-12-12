@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:refined_radiance_gearshift"
+    }
+  ],
+  "target": "#create:gearshifts",
+  "ingredient": "#c:plates/refined_radiance"
+}

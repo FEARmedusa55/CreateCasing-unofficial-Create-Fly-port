@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:creative_clutch"
+    }
+  ],
+  "target": "#create:clutches",
+  "ingredient": "#c:plates/chorium"
+}

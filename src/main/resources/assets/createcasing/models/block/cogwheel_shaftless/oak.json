@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
   "loader": "neoforge:obj",
   "flip_v": true,
   "automatic_culling": false,
   "emissive_ambient": false,
   "model": "create:models/block/cogwheel/shaftless.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/cogwheel/oak_1",
-    "1": "createcasing:block/cogwheel/oak_2",
-    "particle": "minecraft:block/stripped_oak_log"
+    "0": "createcasing:block/rebaked/bc59dd1bfc62",
+    "1": "createcasing:block/rebaked/e021868aab45",
+    "particle": "block/stripped_spruce_log_top"
   }
 }

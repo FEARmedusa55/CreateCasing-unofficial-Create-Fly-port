@@ -1,8 +1,18 @@
 {
-  "parent": "create:block/gearbox/item",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearbox/item.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "create:block/creative_casing",
-    "1": "createcasing:block/gearbox/creative",
-    "particle": "create:block/creative_casing"
+    "andesite_casing": "create:block/andesite_casing",
+    "encased_border_1": "create:block/encased_border_1",
+    "gearbox_1": "createcasing:block/gearbox/creative",
+    "gearbox_2": "create:block/gearbox_2",
+    "gearbox_border": "create:block/gearbox_border",
+    "axis_top": "createcasing:block/gearbox/creative",
+    "axis": "create:block/axis",
+    "particle": "create:block/axis"
   }
 }

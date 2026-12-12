@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:industrial_iron_clutch"
+    }
+  ],
+  "target": "#create:clutches",
+  "ingredient": "#c:plates/industrial_iron"
+}

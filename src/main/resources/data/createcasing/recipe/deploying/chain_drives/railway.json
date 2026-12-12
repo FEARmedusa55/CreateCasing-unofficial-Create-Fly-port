@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_encased_chain_drive"
+    }
+  ],
+  "target": "#create:chain_drives",
+  "ingredient": "#c:plates/obsidian"
+}

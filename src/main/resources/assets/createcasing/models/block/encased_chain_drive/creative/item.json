@@ -1,8 +1,30 @@
 {
-  "parent": "create:block/encased_chain_drive/item",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/encased_chain_drive/item.obj",
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
   "textures": {
-    "1": "createcasing:block/gearbox/creative",
-    "particle": "create:block/creative_casing",
-    "side": "createcasing:block/encased_chain_drive/creative"
+    "side": "createcasing:block/encased_chain_drive/creative",
+    "gearbox_3": "createcasing:block/gearbox/creative",
+    "encased_border_1": "createcasing:block/rebaked/b85da29ff7fa",
+    "encased_border_2": "createcasing:block/encased_chain_drive/creative",
+    "axis": "create:block/axis",
+    "axis_top": "createcasing:block/gearbox/creative",
+    "particle": "createcasing:block/encased_chain_drive/creative"
   }
 }

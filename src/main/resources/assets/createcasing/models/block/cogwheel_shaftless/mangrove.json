@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
   "loader": "neoforge:obj",
   "flip_v": true,
   "automatic_culling": false,
   "emissive_ambient": false,
   "model": "create:models/block/cogwheel/shaftless.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/cogwheel/mangrove_1",
-    "1": "createcasing:block/cogwheel/mangrove_2",
-    "particle": "minecraft:block/stripped_mangrove_log"
+    "0": "createcasing:block/rebaked/1218dde07f46",
+    "1": "createcasing:block/rebaked/b99eba305a35",
+    "particle": "block/stripped_spruce_log_top"
   }
 }

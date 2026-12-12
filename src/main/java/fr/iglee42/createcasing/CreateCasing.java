@@ -14,6 +14,7 @@ public class CreateCasing implements ModInitializer {
     public void onInitialize() {
         CCBlocks.register();
         CCBlockEntities.register();
+        CCMachines.register();
         CCItems.register();
     }
 }

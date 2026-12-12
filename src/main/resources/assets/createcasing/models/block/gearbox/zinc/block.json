@@ -1,8 +1,16 @@
 {
-  "parent": "create:block/gearbox/block",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearbox/block.obj",
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/casing/zinc",
-    "1": "createcasing:block/gearbox/zinc",
+    "andesite_casing": "createcasing:block/casing/zinc",
+    "encased_border_1": "createcasing:block/casing/zinc",
+    "gearbox_1": "createcasing:block/gearbox/zinc",
+    "gearbox_2": "create:block/gearbox_2",
+    "gearbox_border": "createcasing:block/rebaked/06f9c7cce4c9",
     "particle": "createcasing:block/casing/zinc"
   }
 }

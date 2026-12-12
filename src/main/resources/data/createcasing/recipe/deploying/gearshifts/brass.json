@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_gearshift"
+    }
+  ],
+  "target": "#create:gearshifts",
+  "ingredient": "#c:plates/brass"
+}

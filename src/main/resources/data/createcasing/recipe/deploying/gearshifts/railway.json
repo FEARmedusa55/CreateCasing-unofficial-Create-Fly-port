@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_gearshift"
+    }
+  ],
+  "target": "#create:gearshifts",
+  "ingredient": "#c:plates/obsidian"
+}

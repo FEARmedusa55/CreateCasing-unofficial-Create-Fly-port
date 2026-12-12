@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:weathered_iron_gearshift"
+    }
+  ],
+  "target": "#create:gearshifts",
+  "ingredient": "#c:plates/weathered_iron"
+}
