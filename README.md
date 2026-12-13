@@ -3,12 +3,20 @@
 Ported from [iglee42's Create Encased](https://github.com/iglee42/CreateCasing) 1.10.1 (NeoForge 1.21.1, MIT) to
 Minecraft 26.3 Fabric and Create Fly. **The porting was done by Claude (AI).** Not the author's release.
 
-Ported: zinc and creative casings, shafts and cogwheels in new materials with their encased versions, the creative
-cogwheel, gearboxes, clutches, gearshifts, chain drives, adjustable chain gearshifts and encased fluid pipes.
+Ported:
+- Zinc and creative casings; shafts and cogwheels in new materials; encased versions of them; the creative cogwheel.
+- In each casing: gearboxes, clutches, gearshifts, chain drives, adjustable chain gearshifts, encased fluid pipes.
+- In each casing: depots, presses, mixers, fans, deployers, saws, drills, harvesters, ploughs, rollers and portable
+  storage interfaces.
 
-Not ported yet: depots, presses, mixers, fans, deployers, saws, drills, harvesters, ploughs, rollers, storage
-interfaces, custom fluid blocks, belt casings, chain conveyors, configurable gearboxes, the automatic clutch, the
-recaser, Ponder, and other-mod support (KubeJS, Slice and Dice, REI).
+Not ported: the andesite, brass and zinc fluid blocks (pipes, pumps, tanks, spouts and so on), belt casings, chain
+conveyors, configurable gearboxes, the automatic clutch, the recaser, Ponder scenes, JEI extras and other-mod support
+(KubeJS, Slice and Dice, REI).
+
+Notes:
+- Recipes that need shadow steel or refined radiance ingots are left out: Create Fly has no such items.
+- Create's own models and textures are not copied into the jar. `tools/rebake.py` re-cuts the original mod's textures
+  to fit Create Fly's models. `tools/make_resources.py` builds `src/main/resources` from `reference/`.
 
 ---
 
