@@ -18,6 +18,7 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "side": "createcasing:block/automatic_clutch_off/industrial_iron",
     "gearbox": "createcasing:block/rebaked/305c1fc2629c",

@@ -18,6 +18,7 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "side": "createcasing:block/automatic_clutch_off/zinc",
     "gearbox": "createcasing:block/rebaked/5a4868d46c92",

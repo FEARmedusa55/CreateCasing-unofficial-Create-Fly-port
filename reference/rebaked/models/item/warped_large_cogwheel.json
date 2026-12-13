@@ -40,8 +40,9 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/rebaked/7cc2a8a8e290",
+    "0": "createcasing:block/rebaked/a53e2dd24d4c",
     "1": "create:block/cogwheel_axis",
     "2": "create:block/axis_top",
     "particle": "block/stripped_spruce_log"

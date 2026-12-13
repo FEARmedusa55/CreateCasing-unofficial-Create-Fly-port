@@ -18,6 +18,7 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "side": "createcasing:block/automatic_clutch_off/shadow_steel",
     "gearbox": "createcasing:block/rebaked/a304dfad16fc",

@@ -18,6 +18,7 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "side": "createcasing:block/adjustable_chain_gearshift/industrial_iron",
     "gearbox_3": "createcasing:block/gearbox/industrial_iron",

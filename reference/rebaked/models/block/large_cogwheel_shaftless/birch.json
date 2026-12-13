@@ -40,8 +40,9 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/rebaked/eba9faddb019",
+    "0": "createcasing:block/rebaked/77a965e9bd04",
     "particle": "block/stripped_spruce_log"
   }
 }

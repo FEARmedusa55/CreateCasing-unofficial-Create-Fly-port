@@ -6,8 +6,8 @@
   "model": "create:models/block/cogwheel/shaftless.obj",
   "parent": "block/block",
   "textures": {
-    "0": "createcasing:block/rebaked/6b1208161190",
-    "1": "createcasing:block/rebaked/ba6de71aaf14",
+    "0": "createcasing:block/rebaked/5fcc2a57f221",
+    "1": "createcasing:block/rebaked/479700c95ede",
     "particle": "block/stripped_spruce_log_top"
   }
 }

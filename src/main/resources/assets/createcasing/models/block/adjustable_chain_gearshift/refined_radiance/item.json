@@ -18,6 +18,7 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "side": "createcasing:block/adjustable_chain_gearshift/refined_radiance",
     "gearbox_3": "createcasing:block/gearbox/refined_radiance",

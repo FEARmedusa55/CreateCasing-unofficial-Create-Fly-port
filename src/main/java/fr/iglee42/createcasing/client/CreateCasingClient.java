@@ -4,9 +4,9 @@ import com.zurrtum.create.client.AllBlockEntityBehaviours;
 import com.zurrtum.create.client.AllBlockEntityRenders;
 import com.zurrtum.create.client.AllCasings;
 import com.zurrtum.create.client.AllModels;
+import com.zurrtum.create.client.AllPartialModels;
 import com.zurrtum.create.client.AllSpriteShifts;
 import com.zurrtum.create.client.content.decoration.encasing.EncasedCTBehaviour;
-import com.zurrtum.create.client.content.kinetics.base.KineticBlockEntityRenderer;
 import com.zurrtum.create.client.content.kinetics.base.SingleAxisRotatingVisual;
 import com.zurrtum.create.client.content.kinetics.simpleRelays.encased.EncasedCogCTBehaviour;
 import com.zurrtum.create.client.content.kinetics.simpleRelays.encased.EncasedLargeCogCTBehaviour;
@@ -57,9 +57,9 @@ public class CreateCasingClient implements ClientModInitializer {
             AllModels.register(block, PipeAttachmentModel::encased);
         });
 
-        AllBlockEntityRenders.visual(CCBlockEntities.CREATIVE_COGWHEEL, KineticBlockEntityRenderer::new,
-            (context, be, partialTick) -> new SingleAxisRotatingVisual<>(context, be, partialTick,
-                Models.chunkPartial(CCParts.CREATIVE_COGWHEEL)));
+        AllBlockEntityRenders.visual(CCBlockEntities.CREATIVE_COGWHEEL, CreativeCogwheelRenderer::new,
+            (context, be, partialTick) -> new SingleAxisRotatingVisual<>(context, be, partialTick, Direction.UP,
+                Models.chunkPartial(AllPartialModels.SHAFTLESS_COGWHEEL)));
         AllBlockEntityBehaviours.add(CCBlockEntities.CREATIVE_COGWHEEL, CreativeCogwheelClient::tooltip,
             CreativeCogwheelClient::audio, CreativeCogwheelClient::speed);
     }

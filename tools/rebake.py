@@ -291,6 +291,25 @@ def matching_fly_texture(expected, size):
             return 'create:' + name[len('assets/create/textures/'):-4]
 
 
+def fill_holes(image, fly_image):
+    """Where a mesh is wider than the box model, spread the nearest colour so that no gaps show."""
+    size = image.width
+    holes = {(x, y) for x in range(size) for y in range(size)
+             if fly_image.getpixel((x, y))[3] and not image.getpixel((x, y))[3]}
+    while holes:
+        found = {}
+        for x, y in holes:
+            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if 0 <= nx < size and 0 <= ny < size and image.getpixel((nx, ny))[3]:
+                    found[x, y] = image.getpixel((nx, ny))
+                    break
+        if not found:
+            return
+        for xy, colour in found.items():
+            image.putpixel(xy, colour)
+        holes -= found.keys()
+
+
 def rebake_model(original, fly_model, overrides):
     o_textures, _, _ = chain(ORIGINAL, original)
     o_textures.update(overrides)
@@ -331,13 +350,15 @@ def rebake_model(original, fly_model, overrides):
                     for y in range(size):
                         if (x, y) not in custom and (x, y) in texels:
                             out.putpixel((x, y), sample(casing_image, x * 16 / size, y * 16 / size))
+            if 'cogwheel' in original:
+                fill_holes(out, jar_image(FLY, resolve(f_textures, f_textures[key])))
             textures[key] = save_texture(out)
     particle = resolve(textures, textures.get('particle'))
     if particle:
         textures['particle'] = particle
     result = {k: v for k, v in fly_base.items() if k not in ('textures', 'parent', 'elements')}
-    if 'display' not in result:
-        result['parent'] = 'block/block'
+    # Fly's models only override some display slots; without this parent the held and hotbar views are wrong.
+    result['parent'] = 'block/block'
     result['textures'] = textures
     return result
 

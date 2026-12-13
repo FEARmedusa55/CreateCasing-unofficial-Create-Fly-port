@@ -17,7 +17,6 @@ public class CCParts {
     public static final Map<String, PartialModel> COGWHEEL = new HashMap<>();
     public static final Map<String, PartialModel> SHAFTLESS_COGWHEEL = new HashMap<>();
     public static final Map<String, PartialModel> SHAFTLESS_LARGE_COGWHEEL = new HashMap<>();
-    public static final PartialModel CREATIVE_COGWHEEL = part("creative_cogwheel/block");
 
     public static final Map<Casing, PartialModel> MECHANICAL_MIXER_HEAD = new HashMap<>();
     public static final Map<Casing, PartialModel> DRILL_HEAD = new HashMap<>();

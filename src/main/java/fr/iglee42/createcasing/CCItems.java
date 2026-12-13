@@ -22,7 +22,7 @@ public class CCItems {
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreateCasing.asResource("main"),
             FabricCreativeModeTab.builder()
-                .title(Component.translatable("itemGroup.createcasing"))
+                .title(Component.translatable("itemGroup.createcasing.base"))
                 .icon(() -> new ItemStack(CCBlocks.ZINC_CASING))
                 .displayItems((parameters, output) -> Reg.TAB_ITEMS.forEach(output::accept))
                 .build());

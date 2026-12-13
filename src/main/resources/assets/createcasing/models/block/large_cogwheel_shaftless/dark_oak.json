@@ -40,6 +40,7 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "0": "createcasing:block/large_cogwheel/dark_oak",
     "particle": "block/stripped_spruce_log"

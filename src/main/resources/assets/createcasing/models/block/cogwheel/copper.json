@@ -40,11 +40,12 @@
       ]
     }
   },
+  "parent": "block/block",
   "textures": {
     "0": "create:block/cogwheel_axis",
     "1": "create:block/axis_top",
-    "2": "createcasing:block/rebaked/fc7a31528182",
-    "3": "createcasing:block/rebaked/910fed2809d8",
+    "2": "createcasing:block/rebaked/0053f2ec1e3d",
+    "3": "createcasing:block/rebaked/c2cf0f142055",
     "particle": "block/stripped_spruce_log_top"
   }
 }
