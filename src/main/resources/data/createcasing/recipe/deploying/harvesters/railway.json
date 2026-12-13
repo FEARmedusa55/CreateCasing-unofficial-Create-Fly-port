@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_mechanical_harvester"
+    }
+  ],
+  "target": "#create:harvesters",
+  "ingredient": "#c:plates/obsidian"
+}

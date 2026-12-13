@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:copper_mixer"
+    }
+  ],
+  "target": "#create:mixers",
+  "ingredient": "#c:plates/copper"
+}

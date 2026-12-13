@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:industrial_iron_deployer"
+    }
+  ],
+  "target": "#create:deployers",
+  "ingredient": "#c:plates/industrial_iron"
+}

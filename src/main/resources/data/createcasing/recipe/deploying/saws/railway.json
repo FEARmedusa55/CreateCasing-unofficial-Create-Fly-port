@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_mechanical_saw"
+    }
+  ],
+  "target": "#create:saws",
+  "ingredient": "#c:plates/obsidian"
+}

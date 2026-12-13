@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_portable_storage_interface"
+    }
+  ],
+  "target": "#create:storage_interfaces",
+  "ingredient": "#c:plates/brass"
+}

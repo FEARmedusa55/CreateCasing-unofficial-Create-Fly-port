@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_mixer"
+    }
+  ],
+  "target": "#create:mixers",
+  "ingredient": "#c:plates/brass"
+}

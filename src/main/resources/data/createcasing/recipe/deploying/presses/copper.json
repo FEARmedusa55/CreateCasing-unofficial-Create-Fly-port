@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:copper_press"
+    }
+  ],
+  "target": "#create:presses",
+  "ingredient": "#c:plates/copper"
+}

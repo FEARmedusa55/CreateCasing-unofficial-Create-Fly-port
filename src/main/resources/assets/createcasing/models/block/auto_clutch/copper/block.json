@@ -7,8 +7,8 @@
   "parent": "block/block",
   "textures": {
     "side": "createcasing:block/automatic_clutch_off/copper",
-    "gearbox": "createcasing:block/gearbox/copper",
-    "encased_border_1": "create:block/encased_border_1",
+    "gearbox": "createcasing:block/automatic_clutch_off/copper",
+    "encased_border_1": "createcasing:block/automatic_clutch_off/copper",
     "encased_border_2": "createcasing:block/rebaked/f364978d1546",
     "particle": "createcasing:block/automatic_clutch_off/copper"
   }

@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:weathered_iron_depot"
+    }
+  ],
+  "target": "#create:depots",
+  "ingredient": "#c:plates/weathered_iron"
+}

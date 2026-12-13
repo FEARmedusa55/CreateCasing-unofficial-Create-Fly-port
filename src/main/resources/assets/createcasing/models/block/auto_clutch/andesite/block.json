@@ -7,9 +7,9 @@
   "parent": "block/block",
   "textures": {
     "side": "createcasing:block/automatic_clutch_off/andesite",
-    "gearbox": "create:block/gearbox_3",
+    "gearbox": "create:block/gearbox",
     "encased_border_1": "create:block/encased_border_1",
-    "encased_border_2": "createcasing:block/rebaked/eed1c4c07468",
+    "encased_border_2": "create:block/encased_border_1",
     "particle": "createcasing:block/automatic_clutch_off/andesite"
   }
 }

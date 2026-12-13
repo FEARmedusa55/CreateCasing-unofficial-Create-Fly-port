@@ -6,11 +6,11 @@
   "model": "create:models/block/gearbox/item_vertical.obj",
   "parent": "block/block",
   "textures": {
-    "andesite_casing": "create:block/andesite_casing",
-    "encased_border_1": "create:block/encased_border_1",
+    "andesite_casing": "create:block/industrial_iron_block",
+    "encased_border_1": "createcasing:block/gearbox/industrial_iron",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/industrial_iron",
-    "gearbox_border": "create:block/gearbox_border",
+    "gearbox_border": "createcasing:block/gearbox/industrial_iron",
     "axis_top": "createcasing:block/gearbox/industrial_iron",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

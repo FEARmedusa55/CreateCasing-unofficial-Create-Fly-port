@@ -20,10 +20,10 @@
   },
   "textures": {
     "side": "createcasing:block/automatic_clutch_off/andesite",
-    "gearbox": "create:block/gearbox_3",
+    "gearbox": "create:block/gearbox",
     "encased_border_1": "create:block/encased_border_1",
-    "encased_border_2": "createcasing:block/rebaked/eed1c4c07468",
-    "axis_top": "create:block/axis_top",
+    "encased_border_2": "createcasing:block/automatic_clutch_off/andesite",
+    "axis_top": "create:block/gearbox",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

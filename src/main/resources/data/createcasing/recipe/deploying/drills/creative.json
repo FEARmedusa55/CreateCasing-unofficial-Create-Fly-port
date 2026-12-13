@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:creative_mechanical_drill"
+    }
+  ],
+  "target": "#create:drills",
+  "ingredient": "#c:plates/chorium"
+}

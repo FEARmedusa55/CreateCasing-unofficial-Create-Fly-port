@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_mechanical_harvester"
+    }
+  ],
+  "target": "#create:harvesters",
+  "ingredient": "#c:plates/brass"
+}

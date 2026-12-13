@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:refined_radiance_portable_storage_interface"
+    }
+  ],
+  "target": "#create:storage_interfaces",
+  "ingredient": "#c:plates/refined_radiance"
+}

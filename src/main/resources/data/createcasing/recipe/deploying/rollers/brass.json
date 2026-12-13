@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_mechanical_roller"
+    }
+  ],
+  "target": "#create:rollers",
+  "ingredient": "#c:plates/brass"
+}

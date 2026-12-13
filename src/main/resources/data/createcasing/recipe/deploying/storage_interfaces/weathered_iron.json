@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:weathered_iron_portable_storage_interface"
+    }
+  ],
+  "target": "#create:storage_interfaces",
+  "ingredient": "#c:plates/weathered_iron"
+}

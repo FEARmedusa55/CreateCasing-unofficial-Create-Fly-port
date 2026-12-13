@@ -2,14 +2,32 @@
   "required": true,
   "package": "fr.iglee42.createcasing.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["FluidTransportBehaviourMixin"],
+  "mixins": [
+    "FluidTransportBehaviourMixin",
+    "DeployerBlockEntityMixin",
+    "ArmPointTypeMixin",
+    "AssemblyOperatorMixin",
+    "ChuteFanMixin",
+    "PackagerMixin",
+    "MovementChecksMixin"
+  ],
   "client": [
     "client.BracketedKineticVisualMixin",
     "client.BracketedKineticRendererMixin",
     "client.EncasedShaftRendererMixin",
     "client.EncasedShaftVisualMixin",
     "client.EncasedCogRendererMixin",
-    "client.EncasedCogVisualMixin"
+    "client.EncasedCogVisualMixin",
+    "client.MixerRendererMixin",
+    "client.MixerVisualMixin",
+    "client.DrillRendererMixin",
+    "client.DrillVisualMixin",
+    "client.DrillActorVisualMixin",
+    "client.DrillMovementRenderMixin",
+    "client.RollerRendererMixin",
+    "client.RollerVisualMixin",
+    "client.RollerActorVisualMixin",
+    "client.RollerMovementRenderMixin"
   ],
   "injectors": {"defaultRequire": 1}
 }

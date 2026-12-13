@@ -45,6 +45,14 @@ for c in CASINGS:
     if c != 'copper':
         blocks += [f'{c}_encased_fluid_pipe']
 
+for c in CASINGS:
+    if c != 'andesite':
+        actors = [f'{c}_{part}' for part in (
+            'depot', 'press', 'mixer', 'deployer', 'encased_fan', 'mechanical_harvester', 'mechanical_saw',
+            'mechanical_drill', 'mechanical_plough', 'mechanical_roller', 'portable_storage_interface')]
+        blocks += actors
+        items += actors
+
 IDS = {f'{MOD}:{n}' for n in blocks + items}
 
 

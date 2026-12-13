@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:creative_deployer"
+    }
+  ],
+  "target": "#create:deployers",
+  "ingredient": "#c:plates/chorium"
+}

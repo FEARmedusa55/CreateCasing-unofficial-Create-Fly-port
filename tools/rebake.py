@@ -276,17 +276,37 @@ def save_texture(image):
     return f'createcasing:block/rebaked/{name}'
 
 
+FLY_TEXTURES = [n for n in FLY.namelist() if n.startswith('assets/create/textures/block/') and n.endswith('.png')]
+IMAGES = {}
+STAND_INS = {}
+
+
+def matching_fly_texture(expected, size):
+    """A texture Create Fly already has that shows exactly these texels, so nothing of Create's needs copying."""
+    for name in FLY_TEXTURES:
+        if name not in IMAGES:
+            IMAGES[name] = Image.open(io.BytesIO(FLY.read(name))).convert('RGBA')
+        image = IMAGES[name]
+        if image.size == (size, size) and all(image.getpixel(xy) == colour for xy, colour in expected.items()):
+            return 'create:' + name[len('assets/create/textures/'):-4]
+
+
 def rebake_model(original, fly_model, overrides):
     o_textures, _, _ = chain(ORIGINAL, original)
     o_textures.update(overrides)
     f_textures, fly_geometry, fly_base = chain(FLY, fly_model)
     sources, refs = {}, {}
-    for key in o_textures:
+    for key in overrides:  # only slots this mod changes; the rest stay Create Fly's own
         value = resolve(o_textures, o_textures[key])
-        if value and value.startswith('createcasing:'):
-            sources[key], refs[key] = texture_file(value), value
-    casing = overrides.get('particle') or next(iter(refs.values()))
-    casing_image = texture_file(casing) if casing.startswith('createcasing:') else None
+        if not value:
+            continue
+        image = texture_file(value) if value.startswith('createcasing:') else \
+            jar_image(FLY, value) or jar_image(ORIGINAL, value)
+        if image:
+            sources[key], refs[key] = image, value
+    theirs = {key for key, ref in refs.items() if not ref.startswith('createcasing:')}
+    casing = next((ref for ref in refs.values() if 'casing' in ref), overrides.get('particle'))
+    casing_image = texture_file(casing) if casing and casing.startswith('createcasing:') else None
     textures = dict(f_textures)
     for key, (size, texels) in mapping(original, fly_model).items():
         custom = {xy: layers for xy, layers in texels.items() if any(slot in sources for slot, _, _ in layers)}
@@ -294,12 +314,18 @@ def rebake_model(original, fly_model, overrides):
             continue  # mostly a part the original mod does not retexture (shafts): leave Create's
         # Where the whole texture is just one of the originals, point at that, so connected textures still apply.
         for slot, image in sources.items():
-            if image and image.size == (size, size) and all(
+            if image.size == (size, size) and all(
                     shade(layers, sources) == (slot, image.getpixel(xy)) for xy, layers in custom.items()):
                 textures[key] = refs[slot]
                 break
         else:
             out = bake(size, custom, sources)
+            if any(shade(layers, sources)[0] in theirs for layers in custom.values()):
+                found = matching_fly_texture({xy: out.getpixel(xy) for xy in custom}, size)
+                if not found:
+                    STAND_INS[original, key] = STAND_INS.get((original, key), 0) + 1
+                textures[key] = found or casing
+                continue
             if casing_image:  # texels the box model does not cover
                 for x in range(size):
                     for y in range(size):
@@ -334,4 +360,6 @@ for root in reversed(REFERENCE):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(model, indent=2) + '\n', encoding='utf-8', newline='\n')
         count += 1
+for (original, key), n in sorted(STAND_INS.items()):
+    print(f'no exact texture, plain casing used: {original} {key} in {n} models')
 print('models', count, 'textures', len(list((OUT / 'textures/block/rebaked').glob('*.png'))))

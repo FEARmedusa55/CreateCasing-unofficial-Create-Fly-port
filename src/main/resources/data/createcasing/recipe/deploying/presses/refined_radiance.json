@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:refined_radiance_press"
+    }
+  ],
+  "target": "#create:presses",
+  "ingredient": "#c:plates/refined_radiance"
+}

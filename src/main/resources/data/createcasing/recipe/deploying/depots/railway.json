@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_depot"
+    }
+  ],
+  "target": "#create:depots",
+  "ingredient": "#c:plates/obsidian"
+}

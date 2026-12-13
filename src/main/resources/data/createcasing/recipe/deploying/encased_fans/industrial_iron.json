@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:industrial_iron_encased_fan"
+    }
+  ],
+  "target": "#create:encased_fans",
+  "ingredient": "#c:plates/industrial_iron"
+}

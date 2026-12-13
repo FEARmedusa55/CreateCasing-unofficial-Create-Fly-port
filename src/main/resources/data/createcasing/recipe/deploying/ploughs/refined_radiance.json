@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:refined_radiance_mechanical_plough"
+    }
+  ],
+  "target": "#create:ploughs",
+  "ingredient": "#c:plates/refined_radiance"
+}
