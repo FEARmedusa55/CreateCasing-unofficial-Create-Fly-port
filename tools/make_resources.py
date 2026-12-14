@@ -232,6 +232,12 @@ for p in (A / 'models').rglob('*.json'):
     if wrong:
         save(p, model)
 
+# Create Fly draws a valve handle wholly in its renderer, so the block itself is only break particles; a static model
+# as the original has would sit inside the turning one.
+for m in FLUIDS:
+    save(A / 'models' / 'block' / f'{m}_valve_handle_particle.json',
+         {'textures': {'particle': f'{MOD}:block/valve_handle/{m}'}})
+
 # ---- blockstates, items ----
 
 missing = []
@@ -241,7 +247,10 @@ for name in blocks:
     if p is None:
         missing.append(str(rel))
         continue
-    save(OUT / rel, load(p))
+    state = load(p)
+    if name.endswith('_valve_handle'):
+        state = {'variants': {'': {'model': f'{MOD}:block/{name}_particle'}}}
+    save(OUT / rel, state)
 items.append('recaser')
 # The recaser is its body, its roll and the wrench's cog; the original also spins the last two.
 save(A / 'models' / 'item' / 'recaser' / 'gear.json', {

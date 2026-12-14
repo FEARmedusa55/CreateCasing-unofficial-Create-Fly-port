@@ -24,6 +24,6 @@ public class RecaserItem extends Item {
         lines.accept(Component.translatableWithFallback("createcasing.recaser.cost",
             "Uses one sheet of the new one, from your off hand or inventory").withStyle(ChatFormatting.GRAY));
         lines.accept(Component.translatableWithFallback("createcasing.recaser.tank",
-            "Sneak on a tank to change the whole tank").withStyle(ChatFormatting.DARK_GRAY));
+            "Sneak on a tank to change the whole tank, one sheet per block").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

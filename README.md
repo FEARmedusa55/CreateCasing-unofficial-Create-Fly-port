@@ -15,7 +15,8 @@ Ported:
 - Belt casings: copper, railway, shadow steel, refined radiance, creative, industrial iron, weathered iron and zinc
   casing go on belts like Create's andesite and brass casing.
 - The recaser: right-click a block to move it to another casing or material, paid with that material's sheet. The first sheet
-  that changes the block is used, off hand before inventory; without one it says so. Sneak on a tank to change the whole tank.
+  that changes the block is used, off hand before inventory; without one it says so. Sneak on a tank to change the whole tank, at one sheet per block; with too few it
+  changes nothing (the original stops part way).
 - Ponder scenes for all of the above that have them in the original.
 
 Not ported or different from the original:

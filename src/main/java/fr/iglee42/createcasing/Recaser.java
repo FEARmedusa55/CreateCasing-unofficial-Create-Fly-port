@@ -12,6 +12,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
@@ -164,13 +167,33 @@ public final class Recaser {
             }
             for (var entry : PLATES.entrySet()) {
                 Block next = family.sets.getOrDefault(entry.getKey(), Map.of()).get(current[1]);
-                if (next != null && !entry.getKey().equals(current[0]) && stack.is(TagKey.create(Registries.ITEM,
-                    Identifier.fromNamespaceAndPath("c", "plates/" + entry.getValue())))) {
+                if (next != null && !entry.getKey().equals(current[0]) && stack.is(plates(entry.getValue()))) {
                     return new Change(next, stack);
                 }
             }
         }
         return null;
+    }
+
+    /** The sheets that would change this block, for telling the player. */
+    private static Component accepted(Family family, String[] current) {
+        MutableComponent names = Component.empty();
+        String separator = "";
+        for (var entry : PLATES.entrySet()) {
+            if (!entry.getKey().equals(current[0])
+                && family.sets.getOrDefault(entry.getKey(), Map.of()).containsKey(current[1])) {
+                for (var item : BuiltInRegistries.ITEM.getTagOrEmpty(plates(entry.getValue()))) {
+                    names.append(separator).append(new ItemStack(item).getHoverName());
+                    separator = " or ";
+                    break;
+                }
+            }
+        }
+        return names;
+    }
+
+    private static TagKey<Item> plates(String metal) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "plates/" + metal));
     }
 
     private static InteractionResult use(Level level, BlockPos clicked, Player player) {
@@ -187,7 +210,7 @@ public final class Recaser {
         if (change == null) {
             if (level.isClientSide()) {
                 player.sendOverlayMessage(Component.translatableWithFallback("createcasing.recaser.no_sheet",
-                    "Recaser: carry the sheet of the casing or material you want to change to"));
+                    "Recaser: for this block carry %s", accepted(family, current)));
             }
             return InteractionResult.PASS;
         }
@@ -218,11 +241,39 @@ public final class Recaser {
                 }
             }
         }
-        replace(level, positions, change.next(), keepData);
-        if (!player.isCreative()) {
-            change.sheet().shrink(1);
+        // One sheet for each block, as the original charges for a whole tank; nothing is done unless there are enough.
+        if (!player.isCreative() && !pay(player, change.sheet(), positions.size())) {
+            player.sendOverlayMessage(Component.translatableWithFallback("createcasing.recaser.too_few",
+                "Recaser: changing the whole tank takes %s x %s", positions.size(),
+                change.sheet().getHoverName()));
+            return InteractionResult.FAIL;
         }
+        replace(level, positions, change.next(), keepData);
         return InteractionResult.SUCCESS;
+    }
+
+    /** Takes that many sheets, the chosen stack first, or none at all if there are not enough. */
+    private static boolean pay(Player player, ItemStack chosen, int count) {
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(chosen);
+        if (player.getOffhandItem() != chosen && player.getOffhandItem().is(chosen.getItem())) {
+            stacks.add(player.getOffhandItem());
+        }
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack != chosen && stack != player.getOffhandItem() && stack.is(chosen.getItem())) {
+                stacks.add(stack);
+            }
+        }
+        if (stacks.stream().mapToInt(ItemStack::getCount).sum() < count) {
+            return false;
+        }
+        for (ItemStack stack : stacks) {
+            int taken = Math.min(count, stack.getCount());
+            stack.shrink(taken);
+            count -= taken;
+        }
+        return true;
     }
 
     /** Swaps the blocks, carrying what their block entities hold across to the new ones. */
@@ -261,7 +312,12 @@ public final class Recaser {
             BlockPos pos = positions.get(i);
             level.updateNeighborsAt(pos, next);
             FluidTransportBehaviour.loadFlows(level, pos);
-            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(level.getBlockState(pos)));
+            BlockState placed = level.getBlockState(pos);
+            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(placed));
+            // The event above only throws the particles here, so the breaking sound of the original is played too.
+            SoundType sound = placed.getSoundType();
+            level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F,
+                sound.getPitch() * 0.8F);
         }
     }
 }

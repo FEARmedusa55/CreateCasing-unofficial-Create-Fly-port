@@ -4,6 +4,7 @@ import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.api.contraption.transformable.TransformableBlock;
 import com.zurrtum.create.content.contraptions.StructureTransform;
+import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.content.kinetics.base.KineticBlock;
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
 import com.zurrtum.create.content.kinetics.gearbox.GearboxBlockEntity;
@@ -87,6 +88,7 @@ public class ConfigurableGearboxBlock extends KineticBlock implements IBE<Gearbo
                 player.addItem(new ItemStack(AllBlocks.SHAFT));
             }
             KineticBlockEntity.switchToBlockState(level, context.getClickedPos(), state.setValue(face(direction), false));
+            IWrenchable.playRotateSound(level, context.getClickedPos());
         }
         return InteractionResult.SUCCESS;
     }
