@@ -1,7 +1,12 @@
 {
-  "parent": "create:block/belt_cover/andesite_belt_cover_z",
+  "parent": "create:block/belt_cover/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/belt_cover/andesite_belt_cover_z.obj",
   "textures": {
-    "0": "createcasing:block/funnel_frame/industrial_iron",
-    "1": "createcasing:block/belt_cover/industrial_iron"
+    "encased_border_1": "createcasing:block/funnel_frame/industrial_iron",
+    "cover": "createcasing:block/belt_cover/industrial_iron"
   }
 }

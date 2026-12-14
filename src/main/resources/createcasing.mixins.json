@@ -14,7 +14,9 @@
     "SteamEngineBlockEntityMixin",
     "WhistleExtenderBlockMixin",
     "WhistleBlockMixin",
-    "FluidTankItemMixin"
+    "FluidTankItemMixin",
+    "BeltBlockEntityMixin",
+    "BeltBlockMixin"
   ],
   "client": [
     "client.BracketedKineticVisualMixin",
@@ -42,7 +44,8 @@
     "client.HosePulleyVisualMixin",
     "client.PulleyRendererMixin",
     "client.PortableInterfaceRendererMixin",
-    "client.SteamEngineRendererMixin"
+    "client.SteamEngineRendererMixin",
+    "client.BeltModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

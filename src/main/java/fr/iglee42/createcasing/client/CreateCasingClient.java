@@ -41,6 +41,7 @@ public class CreateCasingClient implements ClientModInitializer {
         CCParts.init();
         CCRelays.init();
         CCFluidClient.init();
+        CCBelts.init();
         // Create draws these with a visual; this keeps the still block model from being drawn under it.
         CCBlocks.SHAFTS.values().forEach(block -> AllModels.register(block, BracketedKineticBlockModel::new));
         CCBlocks.COGWHEELS.values().forEach(block -> AllModels.register(block, BracketedKineticBlockModel::new));

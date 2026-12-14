@@ -1,7 +1,12 @@
 {
-  "parent": "create:block/belt_cover/andesite_belt_cover_x",
+  "parent": "create:block/belt_cover/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/belt_cover/andesite_belt_cover_x.obj",
   "textures": {
-    "0": "createcasing:block/funnel_frame/zinc",
-    "1": "createcasing:block/belt_cover/zinc"
+    "encased_border_1": "createcasing:block/funnel_frame/zinc",
+    "cover": "createcasing:block/belt_cover/zinc"
   }
 }

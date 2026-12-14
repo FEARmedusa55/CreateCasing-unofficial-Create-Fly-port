@@ -4,7 +4,7 @@ Usage: python -I tools/make_resources.py <create-fly.jar> <fabric-convention-tag
 Only blocks and items this port registers are emitted. Needs Pillow. Re-run after changing the lists below,
 which mirror CCBlocks and CCItems.
 """
-import json, pathlib, shutil, sys, zipfile
+import io, json, pathlib, shutil, sys, zipfile
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -118,6 +118,49 @@ for m in FLUIDS:
     for folder in ('fluid_tank_top', 'fluid_tank_inner'):
         split(A / f'textures/block/{folder}/{m}_connected.png', 4, [1, 2, 3, 5, 6, 7, 9, 10, 11])
 
+# Create Fly cuts its belt casing into fifteen tiles that the original's one sheet does not line up with. Each tile
+# is put together from 8x8 pieces of this mod's sheet: for each quarter of Create's brass tile, the piece that is
+# laid out most like it. Only this mod's pixels end up in the result; Create's tile gives the layout and cut-outs.
+BELT_CASINGS = ['copper', 'railway', 'shadow_steel', 'refined_radiance', 'creative', 'industrial_iron',
+                'weathered_iron', 'zinc']
+
+
+def brightness(image):
+    return [(r * 3 + g * 6 + b) / 10 for r, g, b, a in image.get_flattened_data()]
+
+
+def unlikeness(a, b, used):
+    pairs = [(x, y) for x, y, u in zip(a, b, used) if u]
+    mx, my = (sum(p[i] for p in pairs) / len(pairs) for i in (0, 1))
+    sx, sy = ((sum((p[i] - m) ** 2 for p in pairs) / len(pairs)) ** 0.5 for i, m in ((0, mx), (1, my)))
+    return sum(((x - mx) / (sx + 12) - (y - my) / (sy + 12)) ** 2 for x, y in pairs) / len(pairs) + abs(mx - my) / 200
+
+
+brass = [Image.open(io.BytesIO(JAR.read(f'assets/create/textures/block/belt/brass_casing_{i}.png'))).convert('RGBA')
+         for i in range(1, 16)]
+for casing in BELT_CASINGS:
+    with Image.open(A / f'textures/block/belt_casing/{casing}.png') as opened:
+        sheet = opened.convert('RGBA')
+    pieces = []
+    for x in range(sheet.width - 7):
+        for y in range(sheet.height - 7):
+            piece = sheet.crop((x, y, x + 8, y + 8))
+            if all(p[3] > 127 for p in piece.get_flattened_data()):
+                pieces.append((piece, brightness(piece)))
+    (A / 'textures/block/belt').mkdir(exist_ok=True)
+    for index, tile in enumerate(brass, start=1):
+        out = Image.new('RGBA', tile.size)
+        for corner in ((x, y) for x in range(0, tile.width, 8) for y in range(0, tile.height, 8)):
+            quarter = tile.crop((*corner, corner[0] + 8, corner[1] + 8))
+            used = [p[3] > 127 for p in quarter.get_flattened_data()]
+            if not any(used):
+                continue
+            wanted = brightness(quarter)
+            piece = min(pieces, key=lambda c: unlikeness(wanted, c[1], used))[0].copy()
+            piece.putalpha(quarter.getchannel('A'))
+            out.paste(piece, corner)
+        out.save(A / f'textures/block/belt/{casing}_casing_{index}.png')
+
 # ---- models ----
 
 # Create Fly's cogwheels and casings are meshes with numbered texture slots; the original used box models with
@@ -130,6 +173,9 @@ for suffix in ('', '_top', '_bottom', '_top_bottom'):
     MESHES[f'create:block/encased_large_cogwheel/block{suffix}'] = (f'encased_large_cogwheel/block{suffix}', {
         'casing': ['casing'], 'side': ['side_1', 'side_2'], '1': ['stripped_spruce_log_top'], '4': ['gearbox']})
 MESHES['create:block/encased_shaft/block'] = ('encased_shaft/block', {'casing': ['3'], 'opening': ['2']})
+for axis in ('x', 'z'):
+    MESHES[f'create:block/belt_cover/andesite_belt_cover_{axis}'] = (f'belt_cover/andesite_belt_cover_{axis}', {
+        '1': ['cover'], '0': ['encased_border_1']})
 
 
 def fly_model(path):
