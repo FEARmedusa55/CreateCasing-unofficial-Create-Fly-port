@@ -1,3 +1,19 @@
+> [!IMPORTANT]
+> **This is an unofficial Minecraft 26.3 (Fabric / Create Fly) port, made with AI.**
+> The porting work was done by **Claude**, an AI model by
+> Anthropic, directed by the owner of this repository. Treat the code as AI-written: it has not
+> had a line-by-line human review.
+>
+> It is not made or endorsed by the original author. Please report problems with this port here, not to them.
+>
+> - **Started from:** [iglee42/CreateCasing](https://github.com/iglee42/CreateCasing) 1.10.1 (NeoForge 1.21.1)
+> - **Changes:** ported to Fabric 26.3 and Create Fly; see the list below for what is not ported
+> - **Testing:** test server and client; the owner has tried it in game, not exhaustively
+> - **Art:** the original mod's. Some textures are copied or recoloured from Create's art, all from files older than Create's
+>   21 September 2025 license change. Create now reserves all rights to its assets.
+> - **License:** MIT, as before (see `LICENSE`)
+> - **Modified:** December 2026
+
 # Create Encased, unofficial 26.3 Fabric port
 
 Ported from [iglee42's Create Encased](https://github.com/iglee42/CreateCasing) 1.10.1 (NeoForge 1.21.1, MIT) to
