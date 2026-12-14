@@ -8,10 +8,26 @@ Ported:
 - In each casing: gearboxes, clutches, gearshifts, chain drives, adjustable chain gearshifts, encased fluid pipes.
 - In each casing: depots, presses, mixers, fans, deployers, saws, drills, harvesters, ploughs, rollers and portable
   storage interfaces.
+- In each casing: chain conveyors (andesite is Create's own), configurable gearboxes (right-click a face with a shaft
+  to add one, wrench it to take it out) and automatic clutches with their settings screen and comparator output.
+- Andesite, brass and zinc fluid blocks: pipes (also glass and in every casing), pumps, smart pipes, valves and valve
+  handles, tanks and boilers, hose pulleys, item drains, portable fluid interfaces, steam engines, whistles and spouts.
+- Belt casings: copper, railway, shadow steel, refined radiance, creative, industrial iron, weathered iron and zinc
+  casing go on belts like Create's andesite and brass casing.
+- The recaser: right-click a block to move it to another casing or material, paid with that material's sheet. The sheet
+  in the off hand is used, or else the first one in the inventory. Sneak on a tank to change the whole tank.
+- Ponder scenes for all of the above that have them in the original.
 
-Not ported: the andesite, brass and zinc fluid blocks (pipes, pumps, tanks, spouts and so on), belt casings, chain
-conveyors, configurable gearboxes, the automatic clutch, the recaser, Ponder scenes, JEI extras and other-mod support
-(KubeJS, Slice and Dice, REI).
+Not ported or different from the original:
+- The recaser has no pop-up menu for picking the material, does not spin its gears, and does not swap the material of
+  shafts and cogwheels that are not in a casing. It does not move a deployer's casing separately from its head.
+- The configurable gearbox's config options are not there (their defaults apply), and the automatic clutch is not a
+  Display Link source.
+- Belt casing textures are reassembled from the original ones to fit Create Fly's belt models, so they are not pixel
+  for pixel the originals. The Schematicannon builds such a belt andesite cased.
+- The original hides the shadow steel and refined radiance sets from the creative tab and JEI when those ingots do not
+  exist. They are shown here.
+- No other-mod support (KubeJS, Slice and Dice, REI). Vertical chain conveyor add-ons only know Create's own conveyor.
 
 Notes:
 - Recipes that need shadow steel or refined radiance ingots are left out: Create Fly has no such items.
