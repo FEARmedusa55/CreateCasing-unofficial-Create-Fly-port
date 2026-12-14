@@ -412,6 +412,10 @@ for root in (MAIN, GEN):
                     item['items'] = ingredient(item['items'])
         save(OUT / 'data' / MOD / 'advancement' / 'recipes' / p.relative_to(base), d)
 
+# Ponder scenes for the blocks Create has no version of. Run porting/UpgradeStructures.java on them afterwards.
+(A / 'ponder').mkdir(exist_ok=True)
+for scene in ('creative_cogwheel', 'configurable_gearbox', 'auto_clutch'):
+    shutil.copy(MAIN / 'assets' / MOD / 'ponder' / f'{scene}.nbt', A / 'ponder' / f'{scene}.nbt')
 shutil.copy(MAIN / 'logo.png', OUT / 'logo.png')
 print('blocks', len(blocks), 'items', len(items), 'recipes', len(emitted))
 print('tags not found, recipes skipped:', sorted(skipped_tags))
