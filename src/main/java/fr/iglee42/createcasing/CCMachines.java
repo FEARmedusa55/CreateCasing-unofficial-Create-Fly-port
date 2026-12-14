@@ -2,6 +2,8 @@ package fr.iglee42.createcasing;
 
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
+import com.zurrtum.create.api.stress.BlockStressValues;
+import com.zurrtum.create.content.kinetics.chainConveyor.ChainConveyorBlock;
 import com.zurrtum.create.content.decoration.encasing.EncasingRegistry;
 import com.zurrtum.create.content.fluids.pipes.EncasedPipeBlock;
 import com.zurrtum.create.content.kinetics.chainDrive.ChainDriveBlock;
@@ -29,6 +31,7 @@ public class CCMachines {
     public static final Map<Casing, GearshiftBlock> GEARSHIFTS = new LinkedHashMap<>();
     public static final Map<Casing, ChainDriveBlock> CHAIN_DRIVES = new LinkedHashMap<>();
     public static final Map<Casing, ChainGearshiftBlock> CHAIN_GEARSHIFTS = new LinkedHashMap<>();
+    public static final Map<Casing, ChainConveyorBlock> CHAIN_CONVEYORS = new LinkedHashMap<>();
     public static final Map<Casing, EncasedPipeBlock> ENCASED_PIPES = new LinkedHashMap<>();
 
     public static void register() {
@@ -73,6 +76,12 @@ public class CCMachines {
             machine(MapColor.PODZOL));
         CHAIN_DRIVES.put(casing, drive);
         AllBlockEntityTypes.ENCASED_SHAFT.addValidBlock(drive);
+
+        ChainConveyorBlock conveyor = withItem(casing.id + "_chain_conveyor", ChainConveyorBlock::new,
+            machine(MapColor.PODZOL));
+        CHAIN_CONVEYORS.put(casing, conveyor);
+        AllBlockEntityTypes.CHAIN_CONVEYOR.addValidBlock(conveyor);
+        BlockStressValues.IMPACTS.register(conveyor, () -> BlockStressValues.getImpact(AllBlocks.CHAIN_CONVEYOR));
 
         ChainGearshiftBlock chainGearshift = withItem(casing.id + "_adjustable_chain_gearshift",
             ChainGearshiftBlock::new, machine(MapColor.NETHER));

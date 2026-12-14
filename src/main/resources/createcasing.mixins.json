@@ -45,7 +45,10 @@
     "client.PulleyRendererMixin",
     "client.PortableInterfaceRendererMixin",
     "client.SteamEngineRendererMixin",
-    "client.BeltModelMixin"
+    "client.BeltModelMixin",
+    "client.ChainConveyorRendererMixin",
+    "client.ChainConveyorVisualMixin",
+    "client.ChainConveyorConnectionHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

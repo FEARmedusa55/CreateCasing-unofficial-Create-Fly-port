@@ -1,7 +1,10 @@
 {
-  "parent": "create:block/chain_conveyor/block",
+  "parent": "block/block",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create:models/block/chain_conveyor/conveyor_casing.obj",
   "textures": {
-    "0": "createcasing:block/conveyor_casing/railway",
+    "conveyor_casing": "createcasing:block/conveyor_casing/railway",
     "particle": "create:block/railway_casing"
   }
 }

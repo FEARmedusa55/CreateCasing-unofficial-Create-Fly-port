@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:railway_chain_conveyor"
+    }
+  ],
+  "target": "#create:chain_conveyors",
+  "ingredient": "#c:plates/obsidian"
+}

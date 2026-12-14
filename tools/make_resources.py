@@ -38,9 +38,9 @@ items += ['andesite_sheet', 'zinc_sheet', 'shadow_steel_sheet', 'refined_radianc
 for c in CASINGS:
     if c != 'andesite':
         blocks += [f'{c}_{part}' for part in ('gearbox', 'clutch', 'gearshift', 'encased_chain_drive',
-                                              'adjustable_chain_gearshift')]
+                                              'adjustable_chain_gearshift', 'chain_conveyor')]
         items += [f'{c}_{part}' for part in ('gearbox', 'clutch', 'gearshift', 'encased_chain_drive',
-                                             'adjustable_chain_gearshift')]
+                                             'adjustable_chain_gearshift', 'chain_conveyor')]
         items += [f'vertical_{c}_gearbox']
     if c != 'copper':
         blocks += [f'{c}_encased_fluid_pipe']
@@ -176,6 +176,7 @@ MESHES['create:block/encased_shaft/block'] = ('encased_shaft/block', {'casing': 
 for axis in ('x', 'z'):
     MESHES[f'create:block/belt_cover/andesite_belt_cover_{axis}'] = (f'belt_cover/andesite_belt_cover_{axis}', {
         '1': ['cover'], '0': ['encased_border_1']})
+MESHES['create:block/chain_conveyor/block'] = ('chain_conveyor/block', {'0': ['conveyor_casing']})
 
 
 def fly_model(path):
@@ -201,6 +202,8 @@ for root in (GEN, MAIN):
     base = root / 'assets' / MOD / 'models'
     for p in base.rglob('*.json'):
         model = load(p)
+        if model.get('parent') == 'create:block/chain_conveyor/wheel':  # part of the shaft model in Create Fly
+            continue
         if model.get('parent') in MESHES:
             model = remesh(model)
         if p.parent.name == 'creative_cogwheel' or p.name == 'creative_cogwheel.json':

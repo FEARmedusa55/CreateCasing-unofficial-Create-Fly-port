@@ -19,6 +19,7 @@ import com.zurrtum.create.client.infrastructure.model.FluidTankModel;
 import com.zurrtum.create.content.fluids.FluidTransportBehaviour.AttachmentTypes.ComponentPartials;
 import com.zurrtum.create.content.fluids.pipes.EncasedPipeBlock;
 import fr.iglee42.createcasing.CCFluids;
+import fr.iglee42.createcasing.CCMachines;
 import fr.iglee42.createcasing.CreateCasing;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -46,6 +47,9 @@ public class CCFluidClient {
 
     static void init() {
         CCFluids.SETS.values().forEach(CCFluidClient::init);
+        CCMachines.CHAIN_CONVEYORS.forEach((casing, block) -> swaps(block,
+            AllPartialModels.CHAIN_CONVEYOR_SHAFT, partial("chain_conveyor/" + casing.id + "/shaft"),
+            AllPartialModels.CHAIN_CONVEYOR_GUARD, partial("chain_conveyor/" + casing.id + "/guard")));
     }
 
     private static void init(CCFluids.Set set) {
