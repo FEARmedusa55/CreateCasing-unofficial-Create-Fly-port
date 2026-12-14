@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:industrial_iron_configurable_gearbox"
+    }
+  ],
+  "target": "#create:configurable_gearboxes",
+  "ingredient": "#c:plates/industrial_iron"
+}

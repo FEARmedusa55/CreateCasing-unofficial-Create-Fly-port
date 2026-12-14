@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:zinc_automatic_clutch"
+    }
+  ],
+  "target": "#create:auto_clutches",
+  "ingredient": "#c:plates/zinc"
+}

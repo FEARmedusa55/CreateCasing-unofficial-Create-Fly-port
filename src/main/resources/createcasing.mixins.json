@@ -48,7 +48,10 @@
     "client.BeltModelMixin",
     "client.ChainConveyorRendererMixin",
     "client.ChainConveyorVisualMixin",
-    "client.ChainConveyorConnectionHandlerMixin"
+    "client.ChainConveyorConnectionHandlerMixin",
+    "client.GearboxRenderStateMixin",
+    "client.GearboxRendererMixin",
+    "client.GearboxVisualMixin"
   ],
   "injectors": {
     "defaultRequire": 1

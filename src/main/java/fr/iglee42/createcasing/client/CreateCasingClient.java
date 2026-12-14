@@ -22,6 +22,14 @@ import com.zurrtum.create.content.kinetics.simpleRelays.encased.EncasedShaftBloc
 import fr.iglee42.createcasing.CCBlockEntities;
 import fr.iglee42.createcasing.CCBlocks;
 import fr.iglee42.createcasing.CCMachines;
+import fr.iglee42.createcasing.CCTransmissions;
+import fr.iglee42.createcasing.block.AutoClutchBlock;
+import com.zurrtum.create.client.content.kinetics.transmission.SplitShaftRenderer;
+import com.zurrtum.create.client.content.kinetics.transmission.SplitShaftVisual;
+import com.zurrtum.create.client.foundation.blockEntity.behaviour.audio.KineticAudioBehaviour;
+import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.KineticTooltipBehaviour;
+import com.zurrtum.create.content.kinetics.base.RotatedPillarKineticBlock;
+import net.minecraft.client.Minecraft;
 import fr.iglee42.createcasing.Casing;
 import fr.iglee42.createcasing.CreateCasing;
 import com.zurrtum.create.client.infrastructure.model.PipeAttachmentModel;
@@ -65,6 +73,19 @@ public class CreateCasingClient implements ClientModInitializer {
             AllModels.register(block, (state, unbaked) -> new PipeAttachmentModel.Encased(state,
                 new CTModel(state, unbaked, behaviour)));
         });
+
+        CCTransmissions.CONFIGURABLE_GEARBOXES.forEach((casing, block) -> {
+            CTSpriteShiftEntry shift = casingShift(casing);
+            if (shift != null) {
+                casing(block, shift);
+            }
+        });
+        CCTransmissions.AUTO_CLUTCHES.forEach((casing, block) -> connected(casing, block,
+            (state, face) -> face.getAxis() != state.getValue(RotatedPillarKineticBlock.AXIS)));
+        AllBlockEntityRenders.visual(CCTransmissions.AUTO_CLUTCH, SplitShaftRenderer::new, SplitShaftVisual::new);
+        AllBlockEntityBehaviours.add(CCTransmissions.AUTO_CLUTCH, KineticAudioBehaviour::new,
+            KineticTooltipBehaviour::new);
+        AutoClutchBlock.screenOpener = be -> Minecraft.getInstance().gui.setScreen(new AutoClutchScreen(be));
 
         AllBlockEntityRenders.visual(CCBlockEntities.CREATIVE_COGWHEEL, CreativeCogwheelRenderer::new,
             (context, be, partialTick) -> new SingleAxisRotatingVisual<>(context, be, partialTick, Direction.UP,

@@ -61,6 +61,11 @@ for m in FLUIDS:
     items += parts
     blocks += parts + [f'{m}_glass_fluid_pipe'] + [f'{c}_encased_{m}_fluid_pipe' for c in CASINGS]
 
+for c in CASINGS:
+    for part in ('configurable_gearbox', 'automatic_clutch'):
+        blocks.append(f'{c}_{part}')
+        items.append(f'{c}_{part}')
+
 IDS = {f'{MOD}:{n}' for n in blocks + items}
 
 

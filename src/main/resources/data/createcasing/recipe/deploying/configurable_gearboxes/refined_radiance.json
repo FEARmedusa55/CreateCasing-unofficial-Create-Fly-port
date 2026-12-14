@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:refined_radiance_configurable_gearbox"
+    }
+  ],
+  "target": "#create:configurable_gearboxes",
+  "ingredient": "#c:plates/refined_radiance"
+}
