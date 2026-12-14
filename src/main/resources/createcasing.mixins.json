@@ -9,7 +9,12 @@
     "AssemblyOperatorMixin",
     "ChuteFanMixin",
     "PackagerMixin",
-    "MovementChecksMixin"
+    "MovementChecksMixin",
+    "BoilerDataMixin",
+    "SteamEngineBlockEntityMixin",
+    "WhistleExtenderBlockMixin",
+    "WhistleBlockMixin",
+    "FluidTankItemMixin"
   ],
   "client": [
     "client.BracketedKineticVisualMixin",
@@ -27,7 +32,19 @@
     "client.RollerRendererMixin",
     "client.RollerVisualMixin",
     "client.RollerActorVisualMixin",
-    "client.RollerMovementRenderMixin"
+    "client.RollerMovementRenderMixin",
+    "client.BoilerGaugeMixin",
+    "client.SpoutRendererMixin",
+    "client.SpoutVisualMixin",
+    "client.ValveHandleRendererMixin",
+    "client.ValveHandleVisualMixin",
+    "client.HosePulleyRendererMixin",
+    "client.HosePulleyVisualMixin",
+    "client.PulleyRendererMixin",
+    "client.PortableInterfaceRendererMixin",
+    "client.SteamEngineRendererMixin"
   ],
-  "injectors": {"defaultRequire": 1}
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:zinc_smart_fluid_pipe"
+    }
+  ],
+  "target": "#create:smart_fluid_pipes",
+  "ingredient": "#c:plates/zinc"
+}

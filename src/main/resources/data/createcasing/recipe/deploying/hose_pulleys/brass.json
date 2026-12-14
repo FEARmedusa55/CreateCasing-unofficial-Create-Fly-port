@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_hose_pulley"
+    }
+  ],
+  "target": "#create:hose_pulleys",
+  "ingredient": "#c:plates/brass"
+}

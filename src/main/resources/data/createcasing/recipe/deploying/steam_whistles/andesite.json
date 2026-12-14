@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:andesite_steam_whistle"
+    }
+  ],
+  "target": "#create:steam_whistles",
+  "ingredient": "#c:plates/andesite_alloy"
+}

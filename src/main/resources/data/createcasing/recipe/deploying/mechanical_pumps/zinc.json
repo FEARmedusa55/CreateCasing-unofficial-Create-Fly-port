@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:zinc_mechanical_pump"
+    }
+  ],
+  "target": "#create:mechanical_pumps",
+  "ingredient": "#c:plates/zinc"
+}

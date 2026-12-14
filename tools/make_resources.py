@@ -53,6 +53,14 @@ for c in CASINGS:
         blocks += actors
         items += actors
 
+FLUIDS = ['andesite', 'brass', 'zinc']
+for m in FLUIDS:
+    parts = [f'{m}_{part}' for part in (
+        'fluid_pipe', 'mechanical_pump', 'smart_fluid_pipe', 'fluid_valve', 'valve_handle', 'fluid_tank',
+        'hose_pulley', 'item_drain', 'portable_fluid_interface', 'steam_engine', 'steam_whistle', 'spout')]
+    items += parts
+    blocks += parts + [f'{m}_glass_fluid_pipe'] + [f'{c}_encased_{m}_fluid_pipe' for c in CASINGS]
+
 IDS = {f'{MOD}:{n}' for n in blocks + items}
 
 
@@ -103,6 +111,12 @@ split(A / 'textures/block/casing/zinc_connected.png', 8, OMNI)
 for p in (A / 'textures/block/encased_cogwheel').glob('*_connected.png'):
     split(p, 2, [1, 2, 3])
     p.unlink()
+
+# Fluid tank sheets are 4x4: a rectangle type uses fifteen of the cells, the one without single blocks nine.
+for m in FLUIDS:
+    split(A / f'textures/block/fluid_tank/{m}_connected.png', 4, [*range(12), 13, 14, 15])
+    for folder in ('fluid_tank_top', 'fluid_tank_inner'):
+        split(A / f'textures/block/{folder}/{m}_connected.png', 4, [1, 2, 3, 5, 6, 7, 9, 10, 11])
 
 # ---- models ----
 

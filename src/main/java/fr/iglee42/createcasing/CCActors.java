@@ -50,6 +50,10 @@ public class CCActors {
         return BASE.get(state.getBlock()) == createBlock;
     }
 
+    static void standIn(Block block, Block base) {
+        BASE.put(block, base);
+    }
+
     public static @Nullable Casing casing(BlockState state) {
         return CASINGS.get(state.getBlock());
     }

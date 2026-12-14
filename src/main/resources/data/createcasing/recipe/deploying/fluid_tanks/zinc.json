@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:zinc_fluid_tank"
+    }
+  ],
+  "target": "#create:fluid_tanks",
+  "ingredient": "#c:plates/zinc"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_portable_fluid_interface"
+    }
+  ],
+  "target": "#create:portable_fluid_interfaces",
+  "ingredient": "#c:plates/brass"
+}

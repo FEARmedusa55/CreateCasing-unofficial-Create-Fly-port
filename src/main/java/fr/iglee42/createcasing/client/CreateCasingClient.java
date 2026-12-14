@@ -40,6 +40,7 @@ public class CreateCasingClient implements ClientModInitializer {
     public void onInitializeClient() {
         CCParts.init();
         CCRelays.init();
+        CCFluidClient.init();
         // Create draws these with a visual; this keeps the still block model from being drawn under it.
         CCBlocks.SHAFTS.values().forEach(block -> AllModels.register(block, BracketedKineticBlockModel::new));
         CCBlocks.COGWHEELS.values().forEach(block -> AllModels.register(block, BracketedKineticBlockModel::new));
@@ -53,8 +54,15 @@ public class CreateCasingClient implements ClientModInitializer {
         CCMachines.GEARBOXES.forEach((casing, block) -> connected(casing, block,
             (s, f) -> f.getAxis() == s.getValue(GearboxBlock.AXIS)));
         CCMachines.ENCASED_PIPES.forEach((casing, block) -> {
-            connected(casing, block, (s, f) -> !s.getValue(EncasedPipeBlock.FACING_TO_PROPERTY_MAP.get(f)));
-            AllModels.register(block, PipeAttachmentModel::encased);
+            CTSpriteShiftEntry shift = casingShift(casing);
+            if (shift == null) {
+                AllModels.register(block, PipeAttachmentModel::encased);
+                return;
+            }
+            AllCasings.make(block, shift, (s, f) -> !s.getValue(EncasedPipeBlock.FACING_TO_PROPERTY_MAP.get(f)));
+            EncasedCTBehaviour behaviour = new EncasedCTBehaviour(shift);
+            AllModels.register(block, (state, unbaked) -> new PipeAttachmentModel.Encased(state,
+                new CTModel(state, unbaked, behaviour)));
         });
 
         AllBlockEntityRenders.visual(CCBlockEntities.CREATIVE_COGWHEEL, CreativeCogwheelRenderer::new,
@@ -124,7 +132,7 @@ public class CreateCasingClient implements ClientModInitializer {
         };
     }
 
-    private static CTSpriteShiftEntry connected(CTType type, String name) {
+    static CTSpriteShiftEntry connected(CTType type, String name) {
         return CTSpriteShifter.getCT(type, CreateCasing.asResource("block/" + name),
             CreateCasing.asResource("block/" + name + "_connected"));
     }

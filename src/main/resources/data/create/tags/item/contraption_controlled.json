@@ -62,6 +62,9 @@
     "createcasing:zinc_mechanical_saw",
     "createcasing:zinc_mechanical_drill",
     "createcasing:zinc_mechanical_plough",
-    "createcasing:zinc_mechanical_roller"
+    "createcasing:zinc_mechanical_roller",
+    "createcasing:andesite_portable_fluid_interface",
+    "createcasing:brass_portable_fluid_interface",
+    "createcasing:zinc_portable_fluid_interface"
   ]
 }

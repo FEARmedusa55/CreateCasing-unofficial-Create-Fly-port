@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_smart_fluid_pipe"
+    }
+  ],
+  "target": "#create:smart_fluid_pipes",
+  "ingredient": "#c:plates/brass"
+}

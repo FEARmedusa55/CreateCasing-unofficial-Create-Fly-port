@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_item_drain"
+    }
+  ],
+  "target": "#create:item_drains",
+  "ingredient": "#c:plates/brass"
+}

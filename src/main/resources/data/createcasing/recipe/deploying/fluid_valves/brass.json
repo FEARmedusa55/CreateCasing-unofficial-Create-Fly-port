@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "results": [
+    {
+      "id": "createcasing:brass_fluid_valve"
+    }
+  ],
+  "target": "#create:fluid_valves",
+  "ingredient": "#c:plates/brass"
+}
