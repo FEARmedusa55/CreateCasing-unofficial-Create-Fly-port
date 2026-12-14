@@ -18,6 +18,7 @@ public class CreateCasing implements ModInitializer {
         CCActors.register();
         CCFluids.register();
         CCTransmissions.register();
+        Recaser.register();
         CCItems.register();
     }
 }

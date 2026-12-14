@@ -66,7 +66,7 @@ for c in CASINGS:
         blocks.append(f'{c}_{part}')
         items.append(f'{c}_{part}')
 
-IDS = {f'{MOD}:{n}' for n in blocks + items}
+IDS = {f'{MOD}:{n}' for n in blocks + items} | {f'{MOD}:recaser'}
 
 
 def load(p):
@@ -229,7 +229,11 @@ for name in blocks:
         missing.append(str(rel))
         continue
     save(OUT / rel, load(p))
-for name in items:
+items.append('recaser')
+# The recaser is drawn from two models, its body and its roll; the original also spins them.
+save(A / 'items' / 'recaser.json', {'model': {'type': 'minecraft:composite', 'models': [
+    {'type': 'minecraft:model', 'model': f'{MOD}:item/recaser/{part}'} for part in ('item', 'roll')]}})
+for name in [i for i in items if i != 'recaser']:
     if not (A / 'models' / 'item' / f'{name}.json').exists():
         missing.append(f'item model {name}')
         continue

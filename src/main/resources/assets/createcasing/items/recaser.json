@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "createcasing:item/recaser/item"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "createcasing:item/recaser/roll"
+      }
+    ]
+  }
+}
