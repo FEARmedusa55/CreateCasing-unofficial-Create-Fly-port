@@ -9,6 +9,10 @@
       {
         "type": "minecraft:model",
         "model": "createcasing:item/recaser/roll"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "createcasing:item/recaser/gear"
       }
     ]
   }

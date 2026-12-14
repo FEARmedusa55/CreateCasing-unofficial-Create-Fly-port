@@ -11,7 +11,7 @@
     "gearbox_1": "createcasing:block/gearbox/industrial_iron",
     "gearbox_2": "create:block/gearbox_2",
     "gearbox_border": "createcasing:block/gearbox/industrial_iron",
-    "axis_top": "createcasing:block/gearbox/industrial_iron",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

@@ -24,7 +24,7 @@
     "gearbox": "create:block/brass_gearbox",
     "encased_border_1": "createcasing:block/clutch_off/brass",
     "encased_border_2": "createcasing:block/clutch_off/brass",
-    "axis_top": "create:block/brass_gearbox",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

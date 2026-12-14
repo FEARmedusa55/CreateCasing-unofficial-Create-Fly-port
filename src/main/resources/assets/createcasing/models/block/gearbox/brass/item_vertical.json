@@ -11,7 +11,7 @@
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "create:block/brass_gearbox",
     "gearbox_border": "create:block/encased_brass_border_1",
-    "axis_top": "create:block/brass_gearbox",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

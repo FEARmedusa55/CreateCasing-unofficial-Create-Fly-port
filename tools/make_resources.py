@@ -86,6 +86,9 @@ def source(rel):
     return None
 
 
+# The upgraded Ponder scenes survive a re-run.
+PONDER = {p.name: p.read_bytes() for p in (OUT / 'assets' / MOD / 'ponder').glob('*.nbt')}
+
 if OUT.exists():
     for d in ('assets', 'data'):
         shutil.rmtree(OUT / d, ignore_errors=True)
@@ -219,6 +222,16 @@ for root in (GEN, MAIN):
 # Mesh models with textures re-cut by rebake.py replace the box models.
 shutil.copytree(ROOT / 'reference/rebaked/models', A / 'models', dirs_exist_ok=True)
 
+# Some re-cut textures put a casing in the shaft's slots, which paints the shaft ends in item models black.
+for p in (A / 'models').rglob('*.json'):
+    model = load(p)
+    textures = model.get('textures', {})
+    wrong = [k for k in ('axis', 'axis_top') if k in textures and textures[k] != f'create:block/{k}']
+    for k in wrong:
+        textures[k] = f'create:block/{k}'
+    if wrong:
+        save(p, model)
+
 # ---- blockstates, items ----
 
 missing = []
@@ -230,9 +243,11 @@ for name in blocks:
         continue
     save(OUT / rel, load(p))
 items.append('recaser')
-# The recaser is drawn from two models, its body and its roll; the original also spins them.
+# The recaser is its body, its roll and the wrench's cog; the original also spins the last two.
+save(A / 'models' / 'item' / 'recaser' / 'gear.json', {
+    'parent': 'create:item/wrench/gear', 'display': load(A / 'models' / 'item' / 'recaser' / 'item.json')['display']})
 save(A / 'items' / 'recaser.json', {'model': {'type': 'minecraft:composite', 'models': [
-    {'type': 'minecraft:model', 'model': f'{MOD}:item/recaser/{part}'} for part in ('item', 'roll')]}})
+    {'type': 'minecraft:model', 'model': f'{MOD}:item/recaser/{part}'} for part in ('item', 'roll', 'gear')]}})
 for name in [i for i in items if i != 'recaser']:
     if not (A / 'models' / 'item' / f'{name}.json').exists():
         missing.append(f'item model {name}')
@@ -415,7 +430,8 @@ for root in (MAIN, GEN):
 # Ponder scenes for the blocks Create has no version of. Run porting/UpgradeStructures.java on them afterwards.
 (A / 'ponder').mkdir(exist_ok=True)
 for scene in ('creative_cogwheel', 'configurable_gearbox', 'auto_clutch'):
-    shutil.copy(MAIN / 'assets' / MOD / 'ponder' / f'{scene}.nbt', A / 'ponder' / f'{scene}.nbt')
+    name = f'{scene}.nbt'
+    (A / 'ponder' / name).write_bytes(PONDER.get(name) or (MAIN / 'assets' / MOD / 'ponder' / name).read_bytes())
 shutil.copy(MAIN / 'logo.png', OUT / 'logo.png')
 print('blocks', len(blocks), 'items', len(items), 'recipes', len(emitted))
 print('tags not found, recipes skipped:', sorted(skipped_tags))

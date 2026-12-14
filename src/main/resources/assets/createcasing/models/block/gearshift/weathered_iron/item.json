@@ -24,7 +24,7 @@
     "gearbox": "createcasing:block/gearbox/weathered_iron",
     "encased_border_1": "createcasing:block/rebaked/35890cd3eff9",
     "encased_border_2": "createcasing:block/rebaked/e45b8bf28826",
-    "axis_top": "createcasing:block/gearbox/weathered_iron",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

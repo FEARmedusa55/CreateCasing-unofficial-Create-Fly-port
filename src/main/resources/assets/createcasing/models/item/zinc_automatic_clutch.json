@@ -24,7 +24,7 @@
     "gearbox": "createcasing:block/rebaked/5a4868d46c92",
     "encased_border_1": "createcasing:block/rebaked/504ca06de15e",
     "encased_border_2": "createcasing:block/rebaked/e10264403dac",
-    "axis_top": "createcasing:block/gearbox/zinc",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

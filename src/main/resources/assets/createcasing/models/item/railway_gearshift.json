@@ -24,7 +24,7 @@
     "gearbox": "createcasing:block/gearbox/railway",
     "encased_border_1": "createcasing:block/rebaked/6ca926f8fbed",
     "encased_border_2": "createcasing:block/rebaked/e228e3f55e95",
-    "axis_top": "createcasing:block/gearbox/railway",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

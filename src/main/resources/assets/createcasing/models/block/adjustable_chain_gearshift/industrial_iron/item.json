@@ -25,7 +25,7 @@
     "encased_border_1": "createcasing:block/rebaked/fc1bc3bf6f0c",
     "encased_border_2": "createcasing:block/adjustable_chain_gearshift/industrial_iron",
     "axis": "create:block/axis",
-    "axis_top": "createcasing:block/gearbox/industrial_iron",
+    "axis_top": "create:block/axis_top",
     "particle": "createcasing:block/adjustable_chain_gearshift/industrial_iron"
   }
 }

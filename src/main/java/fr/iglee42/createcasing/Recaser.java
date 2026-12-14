@@ -11,6 +11,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
@@ -74,7 +76,7 @@ public final class Recaser {
         "encased_chain_drive", "adjustable_chain_gearshift", "chain_conveyor");
 
     static void register() {
-        ITEM = Reg.item("recaser", Item::new, new Item.Properties().stacksTo(1));
+        ITEM = Reg.item("recaser", RecaserItem::new, new Item.Properties().stacksTo(1));
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).is(ITEM) || player.isSpectator()
                 || !player.mayBuild()) {
@@ -145,11 +147,12 @@ public final class Recaser {
         casings.add("copper", "encased_fluid_pipe", AllBlocks.ENCASED_FLUID_PIPE);
     }
 
-    /** The set the first sheet found pays for, and the stack it is in. */
-    private record Sheet(String set, ItemStack stack) {
+    /** A sheet that can change the block, what it changes it into, and the stack it is in. */
+    private record Change(Block next, ItemStack sheet) {
     }
 
-    private static @Nullable Sheet sheet(Player player) {
+    /** The first sheet, off hand before inventory, that pays for a different set with this kind of block in it. */
+    private static @Nullable Change change(Player player, Family family, String[] current) {
         List<ItemStack> stacks = new ArrayList<>();
         stacks.add(player.getOffhandItem());
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
@@ -160,9 +163,10 @@ public final class Recaser {
                 continue;
             }
             for (var entry : PLATES.entrySet()) {
-                if (stack.is(TagKey.create(Registries.ITEM,
-                    net.minecraft.resources.Identifier.fromNamespaceAndPath("c", "plates/" + entry.getValue())))) {
-                    return new Sheet(entry.getKey(), stack);
+                Block next = family.sets.getOrDefault(entry.getKey(), Map.of()).get(current[1]);
+                if (next != null && !entry.getKey().equals(current[0]) && stack.is(TagKey.create(Registries.ITEM,
+                    Identifier.fromNamespaceAndPath("c", "plates/" + entry.getValue())))) {
+                    return new Change(next, stack);
                 }
             }
         }
@@ -176,12 +180,15 @@ public final class Recaser {
         BlockState state = level.getBlockState(clicked);
         Family family = fluids.blocks.containsKey(state.getBlock()) ? fluids : casings;
         String[] current = family.blocks.get(state.getBlock());
-        Sheet sheet = current == null ? null : sheet(player);
-        if (sheet == null || sheet.set().equals(current[0])) {
+        if (current == null) {
             return InteractionResult.PASS;
         }
-        Block next = family.sets.getOrDefault(sheet.set(), Map.of()).get(current[1]);
-        if (next == null) {
+        Change change = change(player, family, current);
+        if (change == null) {
+            if (level.isClientSide()) {
+                player.sendOverlayMessage(Component.translatableWithFallback("createcasing.recaser.no_sheet",
+                    "Recaser: carry the sheet of the casing or material you want to change to"));
+            }
             return InteractionResult.PASS;
         }
         if (level.isClientSide()) {
@@ -211,9 +218,9 @@ public final class Recaser {
                 }
             }
         }
-        replace(level, positions, next, keepData);
+        replace(level, positions, change.next(), keepData);
         if (!player.isCreative()) {
-            sheet.stack().shrink(1);
+            change.sheet().shrink(1);
         }
         return InteractionResult.SUCCESS;
     }

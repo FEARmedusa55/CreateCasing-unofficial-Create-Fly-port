@@ -24,7 +24,7 @@
     "gearbox": "create:block/gearbox",
     "encased_border_1": "create:block/encased_border_1",
     "encased_border_2": "createcasing:block/automatic_clutch_off/andesite",
-    "axis_top": "create:block/gearbox",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

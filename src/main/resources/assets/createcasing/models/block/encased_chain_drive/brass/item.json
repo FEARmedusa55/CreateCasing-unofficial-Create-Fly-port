@@ -25,7 +25,7 @@
     "encased_border_1": "create:block/encased_brass_border_1",
     "encased_border_2": "createcasing:block/encased_chain_drive/brass",
     "axis": "create:block/axis",
-    "axis_top": "create:block/brass_gearbox",
+    "axis_top": "create:block/axis_top",
     "particle": "createcasing:block/encased_chain_drive/brass"
   }
 }

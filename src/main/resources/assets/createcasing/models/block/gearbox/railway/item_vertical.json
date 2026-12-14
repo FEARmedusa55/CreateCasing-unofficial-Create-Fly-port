@@ -11,7 +11,7 @@
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/railway",
     "gearbox_border": "createcasing:block/gearbox/railway",
-    "axis_top": "createcasing:block/gearbox/railway",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

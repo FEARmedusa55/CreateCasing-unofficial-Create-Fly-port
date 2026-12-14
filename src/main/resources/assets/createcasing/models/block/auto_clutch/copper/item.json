@@ -24,7 +24,7 @@
     "gearbox": "createcasing:block/automatic_clutch_off/copper",
     "encased_border_1": "createcasing:block/automatic_clutch_off/copper",
     "encased_border_2": "createcasing:block/rebaked/4a935d6f9f20",
-    "axis_top": "createcasing:block/gearbox/copper",
+    "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"
   }

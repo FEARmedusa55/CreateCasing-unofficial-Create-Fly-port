@@ -25,7 +25,7 @@
     "encased_border_1": "createcasing:block/rebaked/504ca06de15e",
     "encased_border_2": "createcasing:block/adjustable_chain_gearshift/zinc",
     "axis": "create:block/axis",
-    "axis_top": "createcasing:block/gearbox/zinc",
+    "axis_top": "create:block/axis_top",
     "particle": "createcasing:block/adjustable_chain_gearshift/zinc"
   }
 }

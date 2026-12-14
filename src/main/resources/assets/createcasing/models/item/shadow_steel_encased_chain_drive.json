@@ -25,7 +25,7 @@
     "encased_border_1": "createcasing:block/rebaked/b873250813e0",
     "encased_border_2": "createcasing:block/encased_chain_drive/shadow_steel",
     "axis": "create:block/axis",
-    "axis_top": "createcasing:block/gearbox/shadow_steel",
+    "axis_top": "create:block/axis_top",
     "particle": "createcasing:block/encased_chain_drive/shadow_steel"
   }
 }
