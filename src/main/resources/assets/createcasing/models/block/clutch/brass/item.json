@@ -22,8 +22,8 @@
   "textures": {
     "side": "createcasing:block/clutch_off/brass",
     "gearbox": "create:block/brass_gearbox",
-    "encased_border_1": "createcasing:block/clutch_off/brass",
-    "encased_border_2": "createcasing:block/clutch_off/brass",
+    "encased_border_1": "create:block/encased_brass_border_1",
+    "encased_border_2": "create:block/encased_brass_border_2",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

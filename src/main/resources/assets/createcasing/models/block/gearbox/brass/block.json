@@ -1,48 +1,16 @@
 {
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "model": "create:models/block/gearbox/block.obj",
   "parent": "block/block",
   "textures": {
-    "side": "create:block/brass_gearbox",
-    "top": "createcasing:block/gearbox_top/brass",
+    "andesite_casing": "create:block/brass_casing",
+    "encased_border_1": "create:block/encased_brass_border_1",
+    "gearbox_1": "create:block/brass_gearbox",
+    "gearbox_2": "create:block/gearbox_2",
+    "gearbox_border": "create:block/encased_brass_border_1",
     "particle": "create:block/brass_casing"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side",
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#side",
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#top",
-          "cullface": "down"
-        }
-      }
-    }
-  ]
+  }
 }

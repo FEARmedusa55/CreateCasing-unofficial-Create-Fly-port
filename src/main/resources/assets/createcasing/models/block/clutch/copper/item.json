@@ -22,8 +22,8 @@
   "textures": {
     "side": "createcasing:block/clutch_off/copper",
     "gearbox": "createcasing:block/clutch_off/copper",
-    "encased_border_1": "createcasing:block/clutch_off/copper",
-    "encased_border_2": "createcasing:block/rebaked/4a935d6f9f20",
+    "encased_border_1": "createcasing:block/encased_border/copper",
+    "encased_border_2": "createcasing:block/encased_border_2/copper",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

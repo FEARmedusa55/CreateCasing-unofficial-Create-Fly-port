@@ -8,8 +8,8 @@
   "textures": {
     "side": "createcasing:block/gearshift_on/refined_radiance",
     "gearbox": "createcasing:block/rebaked/d0ed0aceae1f",
-    "encased_border_1": "createcasing:block/rebaked/c43991b9d4d7",
-    "encased_border_2": "createcasing:block/rebaked/b80404ee8021",
+    "encased_border_1": "createcasing:block/encased_border/refined_radiance",
+    "encased_border_2": "createcasing:block/encased_border_2/refined_radiance",
     "particle": "createcasing:block/gearshift_on/refined_radiance"
   }
 }

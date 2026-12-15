@@ -7,10 +7,10 @@
   "parent": "block/block",
   "textures": {
     "andesite_casing": "create:block/railway_casing",
-    "encased_border_1": "create:block/railway_casing",
+    "encased_border_1": "createcasing:block/encased_border/railway",
     "gearbox_1": "createcasing:block/gearbox/railway",
     "gearbox_2": "create:block/gearbox_2",
-    "gearbox_border": "create:block/railway_casing",
+    "gearbox_border": "createcasing:block/encased_border/railway",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

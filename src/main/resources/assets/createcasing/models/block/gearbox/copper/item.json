@@ -7,10 +7,10 @@
   "parent": "block/block",
   "textures": {
     "andesite_casing": "create:block/copper_casing",
-    "encased_border_1": "create:block/copper_casing",
+    "encased_border_1": "createcasing:block/encased_border/copper",
     "gearbox_1": "createcasing:block/gearbox/copper",
     "gearbox_2": "create:block/gearbox_2",
-    "gearbox_border": "create:block/copper_casing",
+    "gearbox_border": "createcasing:block/encased_border/copper",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

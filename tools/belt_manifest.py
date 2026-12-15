@@ -64,7 +64,7 @@ def entry(identifier, base, mapping):
 
 
 manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
-ours = lambda e: e['id'].startswith('createcasing:block/encased_border/') or any(
+ours = lambda e: e['id'].startswith(('createcasing:block/encased_border/', 'createcasing:block/encased_border_2/')) or any(
     e['id'] == f'createcasing:block/belt/{c}_casing_{n}' for c in CASINGS for n in TILES)
 manifest['entries'] = [e for e in manifest['entries'] if not ours(e)]
 anda, brass = fly('andesite_casing'), fly('brass_casing')
@@ -75,6 +75,8 @@ for casing, create_name in CASINGS.items():
         target = Image.open(ROOT / 'textures/block/casing/zinc.png').convert('RGBA')
     manifest['entries'].append(entry(f'createcasing:block/encased_border/{casing}', 'create:block/encased_border_1',
                                      role_map(fly('encased_border_1'), anda, target)))
+    manifest['entries'].append(entry(f'createcasing:block/encased_border_2/{casing}', 'create:block/encased_border_2',
+                                     role_map(fly('encased_border_2'), anda, target)))
     for n in TILES:
         manifest['entries'].append(entry(f'createcasing:block/belt/{casing}_casing_{n}',
                                          f'create:block/belt/brass_casing_{n}',
@@ -83,4 +85,8 @@ for casing, create_name in CASINGS.items():
         if stale.exists():
             stale.unlink()
 MANIFEST.write_text(json.dumps(manifest, separators=(',', ':')), encoding='utf-8', newline='\n')
+# Check of the method: Create Fly's own brass second border against the andesite one recoloured with brass.
+check = role_map(fly('encased_border_2'), anda, brass)
+rebuilt = {argb(check.get(fly('encased_border_2').getpixel((x, y)), fly('encased_border_2').getpixel((x, y)))) for x in range(16) for y in range(16)}
+print('brass border 2, rebuilt vs real:', sorted(rebuilt), sorted({argb(fly('encased_brass_border_2').getpixel((x, y))) for x in range(16) for y in range(16)}))
 print('entries', len(manifest['entries']))

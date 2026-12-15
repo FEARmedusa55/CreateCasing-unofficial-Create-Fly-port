@@ -22,8 +22,8 @@
   "textures": {
     "side": "createcasing:block/gearshift_off/creative",
     "gearbox": "createcasing:block/gearbox/creative",
-    "encased_border_1": "createcasing:block/rebaked/b85da29ff7fa",
-    "encased_border_2": "createcasing:block/rebaked/840ec308ee8a",
+    "encased_border_1": "createcasing:block/encased_border/creative",
+    "encased_border_2": "createcasing:block/encased_border_2/creative",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

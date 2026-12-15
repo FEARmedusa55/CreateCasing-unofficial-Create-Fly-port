@@ -7,10 +7,10 @@
   "parent": "block/block",
   "textures": {
     "andesite_casing": "create:block/refined_radiance_casing",
-    "encased_border_1": "createcasing:block/gearbox/refined_radiance",
+    "encased_border_1": "createcasing:block/encased_border/refined_radiance",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/refined_radiance",
-    "gearbox_border": "create:block/refined_radiance_casing",
+    "gearbox_border": "createcasing:block/encased_border/refined_radiance",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

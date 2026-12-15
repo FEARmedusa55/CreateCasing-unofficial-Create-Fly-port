@@ -7,10 +7,10 @@
   "parent": "block/block",
   "textures": {
     "andesite_casing": "create:block/weathered_iron_block",
-    "encased_border_1": "create:block/weathered_iron_block",
+    "encased_border_1": "createcasing:block/encased_border/weathered_iron",
     "gearbox_1": "createcasing:block/gearbox/weathered_iron",
     "gearbox_2": "create:block/gearbox_2",
-    "gearbox_border": "create:block/weathered_iron_block",
+    "gearbox_border": "createcasing:block/encased_border/weathered_iron",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

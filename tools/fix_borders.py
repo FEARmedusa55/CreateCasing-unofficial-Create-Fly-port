@@ -29,10 +29,7 @@ for casing in CASINGS:
         model = load(p)
         textures = model.get('textures', {})
         casing_texture = casing_texture or textures.get('andesite_casing')
-        if casing != 'brass' and 'gearbox_border' in textures and casing_texture and textures['gearbox_border'] != casing_texture:
-            textures['gearbox_border'] = casing_texture
-            save(p, model)
-            changed += 1
+        pass
     # Encased cogwheels: the casing, or Create Fly's own brass border.
     for p in sorted((MODELS / 'encased_cogwheel' / casing).glob('*.json')):
         model = load(p)
@@ -56,16 +53,38 @@ for casing in CASINGS:
                 save(p, model)
                 changed += 1
 
-# The block of a gearbox is a plain cube as in the original: the face with the shaft hole on its four sides and the
-# top texture above and below. Create Fly's mesh has border strips that make it look like it has a lip.
+# Gearboxes keep Create Fly's mesh (it carries the shaft ends and the recess they stand in), with this casing's own
+# border strips. Gearshifts and clutches use the same two border slots.
+def borders(casing):
+    if casing == 'brass':
+        return 'create:block/encased_brass_border_1', 'create:block/encased_brass_border_2'
+    return f'createcasing:block/encased_border/{casing}', f'createcasing:block/encased_border_2/{casing}'
+
+
 for casing in CASINGS:
-    side = 'create:block/brass_gearbox' if casing == 'brass' else f'createcasing:block/gearbox/{casing}'
-    top = f'createcasing:block/gearbox_top/{casing}'
+    border1, border2 = borders(casing)
+    face = 'create:block/brass_gearbox' if casing == 'brass' else f'createcasing:block/gearbox/{casing}'
+    casing_texture = load(MODELS / 'gearbox' / casing / 'item.json')['textures']['andesite_casing']
     p = MODELS / 'gearbox' / casing / 'block.json'
-    particle = load(p).get('textures', {}).get('particle', top)
-    faces = {d: {'texture': '#side', 'cullface': d} for d in ('north', 'south', 'east', 'west')}
-    faces.update({d: {'texture': '#top', 'cullface': d} for d in ('up', 'down')})
-    save(p, {'parent': 'block/block', 'textures': {'side': side, 'top': top, 'particle': particle},
-             'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': faces}]})
+    save(p, {'loader': 'neoforge:obj', 'flip_v': True, 'automatic_culling': False, 'emissive_ambient': False,
+             'model': 'create:models/block/gearbox/block.obj', 'parent': 'block/block',
+             'textures': {'andesite_casing': casing_texture, 'encased_border_1': border1, 'gearbox_1': face,
+                          'gearbox_2': 'create:block/gearbox_2', 'gearbox_border': border1,
+                          'particle': casing_texture}})
     changed += 1
+    for name in ('item.json', 'item_vertical.json'):
+        p = MODELS / 'gearbox' / casing / name
+        model = load(p)
+        model['textures'].update({'encased_border_1': border1, 'gearbox_border': border1})
+        save(p, model)
+        changed += 1
+    for part in ('gearshift', 'clutch'):
+        for p in sorted((MODELS / part / casing).glob('*.json')):
+            model = load(p)
+            textures = model.get('textures', {})
+            if 'encased_border_1' in textures:
+                textures['encased_border_1'] = border1
+                textures['encased_border_2'] = border2
+                save(p, model)
+                changed += 1
 print('models changed:', changed)

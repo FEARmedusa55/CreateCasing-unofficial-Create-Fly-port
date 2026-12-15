@@ -8,8 +8,8 @@
   "textures": {
     "side": "createcasing:block/gearshift_on/railway",
     "gearbox": "createcasing:block/rebaked/f5cd7b2162a3",
-    "encased_border_1": "createcasing:block/rebaked/6ca926f8fbed",
-    "encased_border_2": "createcasing:block/rebaked/e228e3f55e95",
+    "encased_border_1": "createcasing:block/encased_border/railway",
+    "encased_border_2": "createcasing:block/encased_border_2/railway",
     "particle": "createcasing:block/gearshift_on/railway"
   }
 }
