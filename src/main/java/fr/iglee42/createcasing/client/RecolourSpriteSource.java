@@ -24,6 +24,7 @@ import java.io.Reader;
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.io.InputStreamReader;
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -105,16 +106,21 @@ public record RecolourSpriteSource(Identifier manifest) implements SpriteSource
 				colours.put(Integer.parseUnsignedInt(p.get(0).getAsString(), 16), Integer.parseUnsignedInt(p.get(1).getAsString(), 16));
 			}
 
+			BitSet clear = new BitSet();
+			if (entry.has("clear"))
+				for (JsonElement index : entry.getAsJsonArray("clear"))
+					clear.set(index.getAsInt());
+
 			Resource baseRes = base.get();
 			Resource overlayRes = overlay.orElse(null);
-			output.add(id, (DiscardableLoader) loader -> compose(id, baseRes, overlayRes, colours));
+			output.add(id, (DiscardableLoader) loader -> compose(id, baseRes, overlayRes, colours, clear));
 		}
 
 		if (skipped > 0)
 			LOGGER.warn("{}: skipped {} textures because Create Fly's base texture was not found", this.manifest, skipped);
 	}
 
-	private static SpriteContents compose(Identifier id, Resource baseRes, Resource overlayRes, Map<Integer, Integer> colours)
+	private static SpriteContents compose(Identifier id, Resource baseRes, Resource overlayRes, Map<Integer, Integer> colours, BitSet clear)
 	{
 		try (NativeImage base = read(baseRes); NativeImage overlay = overlayRes == null ? null : read(overlayRes))
 		{
@@ -138,7 +144,7 @@ public record RecolourSpriteSource(Identifier manifest) implements SpriteSource
 						if ((over >>> 24) != 0)
 							pixel = over;
 					}
-					result.setPixel(x, y, pixel);
+					result.setPixel(x, y, clear.get(y * width + x) ? 0 : pixel);
 				}
 			}
 			return new SpriteContents(id, new FrameSize(width, height), result);
