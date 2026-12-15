@@ -9,8 +9,9 @@
 > - **Started from:** [iglee42/CreateCasing](https://github.com/iglee42/CreateCasing) 1.10.1 (NeoForge 1.21.1)
 > - **Changes:** ported to Fabric 26.3 and Create Fly; see the list below for what is not ported
 > - **Testing:** test server and client; the owner has tried it in game, not exhaustively
-> - **Art:** the original mod's. Some textures are copied or recoloured from Create's art, all from files older than Create's
->   21 September 2025 license change. Create now reserves all rights to its assets.
+> - **Art:** the original mod's. About 210 of its textures that were recoloured Create art are built when the game starts from Create
+> Fly's own textures plus a colour map, so those files from Create are not in the jar. About 200 more still contain Create's art
+> from before its 21 September 2025 license change, because Create Fly no longer has the old texture layout they came from.
 > - **License:** MIT, as before (see `LICENSE`)
 > - **Modified:** December 2026
 
@@ -47,6 +48,8 @@ Not ported or different from the original:
 - No other-mod support (KubeJS, Slice and Dice, REI). Vertical chain conveyor add-ons only know Create's own conveyor.
 
 Notes:
+- Some textures are built at load time (`RecolourSpriteSource`, `assets/createcasing/recolour/blocks.json`). If you re-run
+  `tools/make_resources.py`, it puts the original PNGs back; run the log's `recolour_textures.py` again afterwards.
 - Recipes that need shadow steel or refined radiance ingots are left out: Create Fly has no such items.
 - Create's own models and textures are not copied into the jar. `tools/rebake.py` re-cuts the original mod's textures
   to fit Create Fly's models. `tools/make_resources.py` builds `src/main/resources` from `reference/`.

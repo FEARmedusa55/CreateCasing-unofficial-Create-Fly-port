@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "createcasing:recolour",
+      "manifest": "createcasing:recolour/blocks.json"
+    }
+  ]
+}
