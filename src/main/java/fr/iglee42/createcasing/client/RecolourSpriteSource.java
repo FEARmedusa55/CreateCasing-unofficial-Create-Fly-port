@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
+import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
@@ -26,6 +28,7 @@ import java.nio.charset.StandardCharsets;
 import java.io.InputStreamReader;
 import java.util.BitSet;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -120,14 +123,17 @@ public record RecolourSpriteSource(Identifier manifest) implements SpriteSource
 				crop = new int[]{c.get(0).getAsInt(), c.get(1).getAsInt(), c.get(2).getAsInt(), c.get(3).getAsInt()};
 			}
 			int[] window = crop;
-			output.add(id, (DiscardableLoader) loader -> compose(id, baseRes, overlayRes, colours, clear, window));
+			Optional<AnimationMetadataSection> animation = entry.has("animation")
+				? AnimationMetadataSection.CODEC.parse(JsonOps.INSTANCE, entry.get("animation")).result()
+				: Optional.empty();
+			output.add(id, (DiscardableLoader) loader -> compose(id, baseRes, overlayRes, colours, clear, window, animation));
 		}
 
 		if (skipped > 0)
 			LOGGER.warn("{}: skipped {} textures because Create Fly's base texture was not found", this.manifest, skipped);
 	}
 
-	private static SpriteContents compose(Identifier id, Resource baseRes, Resource overlayRes, Map<Integer, Integer> colours, BitSet clear, int[] window)
+	private static SpriteContents compose(Identifier id, Resource baseRes, Resource overlayRes, Map<Integer, Integer> colours, BitSet clear, int[] window, Optional<AnimationMetadataSection> animation)
 	{
 		try (NativeImage base = read(baseRes); NativeImage overlay = overlayRes == null ? null : read(overlayRes))
 		{
@@ -156,6 +162,8 @@ public record RecolourSpriteSource(Identifier manifest) implements SpriteSource
 					result.setPixel(x, y, clear.get(y * width + x) ? 0 : pixel);
 				}
 			}
+			if (animation.isPresent())
+				return new SpriteContents(id, animation.get().calculateFrameSize(width, height), result, animation, List.of(), Optional.empty());
 			return new SpriteContents(id, new FrameSize(width, height), result);
 		}
 		catch (IOException e)
