@@ -47,6 +47,7 @@ public class CreateCasingClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 		fr.iglee42.createcasing.client.RecolourSpriteSource.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("createcasing", "recolour"));
+		fr.iglee42.createcasing.client.FlywheelFirstLoadFix.register();
         CCParts.init();
         CCRelays.init();
         CCFluidClient.init();
