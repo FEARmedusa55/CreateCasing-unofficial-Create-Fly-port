@@ -113,19 +113,28 @@ public record RecolourSpriteSource(Identifier manifest) implements SpriteSource
 
 			Resource baseRes = base.get();
 			Resource overlayRes = overlay.orElse(null);
-			output.add(id, (DiscardableLoader) loader -> compose(id, baseRes, overlayRes, colours, clear));
+			int[] crop = null;
+			if (entry.has("crop"))
+			{
+				JsonArray c = entry.getAsJsonArray("crop");
+				crop = new int[]{c.get(0).getAsInt(), c.get(1).getAsInt(), c.get(2).getAsInt(), c.get(3).getAsInt()};
+			}
+			int[] window = crop;
+			output.add(id, (DiscardableLoader) loader -> compose(id, baseRes, overlayRes, colours, clear, window));
 		}
 
 		if (skipped > 0)
 			LOGGER.warn("{}: skipped {} textures because Create Fly's base texture was not found", this.manifest, skipped);
 	}
 
-	private static SpriteContents compose(Identifier id, Resource baseRes, Resource overlayRes, Map<Integer, Integer> colours, BitSet clear)
+	private static SpriteContents compose(Identifier id, Resource baseRes, Resource overlayRes, Map<Integer, Integer> colours, BitSet clear, int[] window)
 	{
 		try (NativeImage base = read(baseRes); NativeImage overlay = overlayRes == null ? null : read(overlayRes))
 		{
-			int width = base.getWidth();
-			int height = base.getHeight();
+			int width = window != null ? window[2] : base.getWidth();
+			int height = window != null ? window[3] : base.getHeight();
+			int offsetX = window != null ? window[0] : 0;
+			int offsetY = window != null ? window[1] : 0;
 			boolean useOverlay = overlay != null && overlay.getWidth() == width && overlay.getHeight() == height;
 			if (overlay != null && !useOverlay)
 				LOGGER.warn("{}: overlay size does not match the base; ignoring it", id);
@@ -135,7 +144,7 @@ public record RecolourSpriteSource(Identifier manifest) implements SpriteSource
 			{
 				for (int x = 0; x < width; x++)
 				{
-					int pixel = base.getPixel(x, y);
+					int pixel = base.getPixel(x + offsetX, y + offsetY);
 					if ((pixel >>> 24) != 0)
 						pixel = colours.getOrDefault(pixel, pixel);
 					if (useOverlay)

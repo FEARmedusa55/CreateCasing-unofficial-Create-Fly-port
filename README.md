@@ -9,10 +9,9 @@
 > - **Started from:** [iglee42/CreateCasing](https://github.com/iglee42/CreateCasing) 1.10.1 (NeoForge 1.21.1)
 > - **Changes:** ported to Fabric 26.3 and Create Fly; see the list below for what is not ported
 > - **Testing:** test server and client; the owner has tried it in game, not exhaustively
-> - **Art:** the original mod's. About 390 of its textures that came from Create's art are built when the game starts from Create
-> Fly's own textures plus a colour map and a few of our own pixels, so those files from Create are not in the jar. About 30 still
-> contain Create art from before its 21 September 2025 license change: the belt casings and the big fluid tank sheets, whose
-> originals Create Fly no longer has.
+> - **Art:** the original mod's. About 400 of its textures that came from Create's art are built when the game starts from Create
+> Fly's own textures plus a colour map and a few of our own pixels, so those files from Create are not in the jar. A pixel check
+> finds no other copies; its last four flags are small plain textures that only share shading.
 > - **License:** MIT, as before (see `LICENSE`)
 > - **Modified:** December 2026
 
