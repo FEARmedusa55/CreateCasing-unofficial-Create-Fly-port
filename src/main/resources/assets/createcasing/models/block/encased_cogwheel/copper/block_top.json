@@ -10,6 +10,7 @@
     "5": "createcasing:block/gearbox/copper",
     "0": "create:block/copper_casing",
     "particle": "create:block/copper_casing",
-    "2": "createcasing:block/encased_cogwheel/copper"
+    "2": "createcasing:block/encased_cogwheel/copper",
+    "1": "createcasing:block/encased_border/copper"
   }
 }

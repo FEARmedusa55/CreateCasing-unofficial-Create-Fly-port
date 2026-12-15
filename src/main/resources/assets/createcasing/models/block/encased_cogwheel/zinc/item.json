@@ -1,7 +1,7 @@
 {
   "parent": "create:block/encased_cogwheel/item",
   "textures": {
-    "1": "createcasing:block/casing/zinc",
+    "1": "createcasing:block/encased_border/zinc",
     "4": "createcasing:block/gearbox/zinc",
     "casing": "createcasing:block/casing/zinc",
     "particle": "createcasing:block/casing/zinc",

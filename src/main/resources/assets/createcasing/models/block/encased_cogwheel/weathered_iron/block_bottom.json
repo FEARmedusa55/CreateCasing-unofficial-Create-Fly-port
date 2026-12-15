@@ -10,6 +10,7 @@
     "5": "createcasing:block/gearbox/weathered_iron",
     "0": "create:block/weathered_iron_block",
     "particle": "create:block/weathered_iron_block",
-    "2": "createcasing:block/encased_cogwheel/weathered_iron"
+    "2": "createcasing:block/encased_cogwheel/weathered_iron",
+    "1": "createcasing:block/encased_border/weathered_iron"
   }
 }

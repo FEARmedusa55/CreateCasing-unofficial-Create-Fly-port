@@ -37,8 +37,9 @@ for casing in CASINGS:
     for p in sorted((MODELS / 'encased_cogwheel' / casing).glob('*.json')):
         model = load(p)
         textures = model.get('textures', {})
-        if textures.get('1') == ANDESITE_BORDER:
-            textures['1'] = 'create:block/encased_brass_border_1' if casing == 'brass' else textures['0']
+        wanted = 'create:block/encased_brass_border_1' if casing == 'brass' else f'createcasing:block/encased_border/{casing}'
+        if textures.get('1') != wanted:
+            textures['1'] = wanted  # the border colours come from tools/belt_manifest.py
             save(p, model)
             changed += 1
     # Chain drives: the end and middle pieces get the border of the single piece.
@@ -54,4 +55,17 @@ for casing in CASINGS:
                 textures['encased_border_1'] = border
                 save(p, model)
                 changed += 1
+
+# The block of a gearbox is a plain cube as in the original: the face with the shaft hole on its four sides and the
+# top texture above and below. Create Fly's mesh has border strips that make it look like it has a lip.
+for casing in CASINGS:
+    side = 'create:block/brass_gearbox' if casing == 'brass' else f'createcasing:block/gearbox/{casing}'
+    top = f'createcasing:block/gearbox_top/{casing}'
+    p = MODELS / 'gearbox' / casing / 'block.json'
+    particle = load(p).get('textures', {}).get('particle', top)
+    faces = {d: {'texture': '#side', 'cullface': d} for d in ('north', 'south', 'east', 'west')}
+    faces.update({d: {'texture': '#top', 'cullface': d} for d in ('up', 'down')})
+    save(p, {'parent': 'block/block', 'textures': {'side': side, 'top': top, 'particle': particle},
+             'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': faces}]})
+    changed += 1
 print('models changed:', changed)
