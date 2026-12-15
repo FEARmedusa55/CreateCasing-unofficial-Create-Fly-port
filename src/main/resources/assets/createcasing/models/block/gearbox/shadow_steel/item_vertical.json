@@ -10,7 +10,7 @@
     "encased_border_1": "createcasing:block/gearbox/shadow_steel",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/shadow_steel",
-    "gearbox_border": "createcasing:block/gearbox/shadow_steel",
+    "gearbox_border": "create:block/shadow_steel_casing",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

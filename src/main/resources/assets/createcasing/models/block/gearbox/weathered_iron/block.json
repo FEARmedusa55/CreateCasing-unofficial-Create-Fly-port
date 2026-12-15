@@ -10,7 +10,7 @@
     "encased_border_1": "create:block/weathered_iron_block",
     "gearbox_1": "createcasing:block/gearbox/weathered_iron",
     "gearbox_2": "create:block/gearbox_2",
-    "gearbox_border": "createcasing:block/gearbox/weathered_iron",
+    "gearbox_border": "create:block/weathered_iron_block",
     "particle": "create:block/weathered_iron_block"
   }
 }

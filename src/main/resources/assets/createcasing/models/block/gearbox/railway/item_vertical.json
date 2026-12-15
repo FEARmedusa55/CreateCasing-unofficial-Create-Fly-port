@@ -10,7 +10,7 @@
     "encased_border_1": "createcasing:block/gearbox/railway",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/railway",
-    "gearbox_border": "createcasing:block/gearbox/railway",
+    "gearbox_border": "create:block/railway_casing",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

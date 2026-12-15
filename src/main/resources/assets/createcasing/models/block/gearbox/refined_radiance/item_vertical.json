@@ -10,7 +10,7 @@
     "encased_border_1": "createcasing:block/gearbox/refined_radiance",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/refined_radiance",
-    "gearbox_border": "createcasing:block/gearbox/refined_radiance",
+    "gearbox_border": "create:block/refined_radiance_casing",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

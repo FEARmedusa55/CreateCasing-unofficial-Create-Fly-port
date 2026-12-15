@@ -8,7 +8,7 @@
   "textures": {
     "side": "createcasing:block/encased_chain_drive/shadow_steel",
     "gearbox_3": "create:block/gearbox_3",
-    "encased_border_1": "create:block/encased_border_1",
+    "encased_border_1": "createcasing:block/rebaked/b873250813e0",
     "encased_border_2": "createcasing:block/encased_chain_drive/shadow_steel",
     "encased_chain_drive_1": "createcasing:block/encased_chain_drive_end/shadow_steel",
     "encased_chain_drive_2": "create:block/encased_chain_drive_2",

@@ -10,7 +10,7 @@
     "encased_border_1": "createcasing:block/gearbox/weathered_iron",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/weathered_iron",
-    "gearbox_border": "createcasing:block/gearbox/weathered_iron",
+    "gearbox_border": "create:block/weathered_iron_block",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

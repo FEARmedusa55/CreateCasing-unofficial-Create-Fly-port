@@ -6,7 +6,7 @@
   "model": "create:models/block/encased_cogwheel/block.obj",
   "textures": {
     "0": "create:block/railway_casing",
-    "1": "create:block/encased_border_1",
+    "1": "create:block/railway_casing",
     "2": "createcasing:block/encased_cogwheel/railway",
     "3": "create:block/railway_casing",
     "particle": "create:block/railway_casing",

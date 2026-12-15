@@ -10,7 +10,7 @@
     "encased_border_1": "createcasing:block/gearbox/copper",
     "gearbox_1": "create:block/gearbox_1",
     "gearbox_2": "createcasing:block/gearbox/copper",
-    "gearbox_border": "createcasing:block/gearbox/copper",
+    "gearbox_border": "create:block/copper_casing",
     "axis_top": "create:block/axis_top",
     "axis": "create:block/axis",
     "particle": "create:block/axis"

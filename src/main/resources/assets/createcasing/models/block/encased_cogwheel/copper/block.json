@@ -6,7 +6,7 @@
   "model": "create:models/block/encased_cogwheel/block.obj",
   "textures": {
     "0": "create:block/copper_casing",
-    "1": "create:block/encased_border_1",
+    "1": "create:block/copper_casing",
     "2": "createcasing:block/encased_cogwheel/copper",
     "3": "create:block/copper_casing",
     "particle": "create:block/copper_casing",
